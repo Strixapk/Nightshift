@@ -1,0 +1,90 @@
+Title: AP Calculus · Midterm FRQs
+FRQ: A missing point. F(x) = (ax² + bx − 6)/(x² − x − 6) has a horizontal asymptote y = 2 and a removable discontinuity at x = 3. Show your work.
+Part: A. Determine a and b. Show how each condition gives an equation.
+Part: B. Simplify F, give all excluded inputs and locate the hole.
+Part: C. Identify the vertical asymptote and give the one-sided limits.
+Part: D. Fill the hole to form H. Use the limit definition to find H′(3).
+Point: A. Uses the leading coefficient ratio a/1 = 2.
+Point: A. Uses the zero condition 9a + 3b − 6 = 0.
+Point: A. Obtains a = 2 and b = −4.
+Point: B. Reduces F to 2(x+1)/(x+2).
+Point: B. Excludes x = 3 and x = −2.
+Point: B. Locates the hole at (3, 8/5).
+Point: C. Gives the left limit at x = −2 as positive infinity.
+Point: C. Gives the right limit at x = −2 as negative infinity.
+Point: D. Defines H(3) = 8/5.
+Point: D. Sets up [H(3+h) − H(3)]/h or an equivalent difference quotient.
+Point: D. Cancels h correctly to get 2/[5(5+h)] or equivalent.
+Point: D. Evaluates the limit to get 2/25.
+
+FRQ: Implicit differentiation. Consider y³ + 3x²y − 9x² = 5 at P = (1, 2). Show your work.
+Part: A. Find dy/dx in terms of x and y.
+Part: B. Find the tangent line at P. Estimate the height on this branch at x = 1.1.
+Part: C. Find all points with a horizontal tangent and justify completeness.
+Part: D. Find y″ at P and state the concavity there.
+Point: A. Uses the chain rule to obtain 3y²y′.
+Point: A. Applies the product rule to obtain 6xy + 3x²y′.
+Point: A. Isolates y′ = 2x(3−y)/(x²+y²).
+Point: B. Finds the slope 2/5.
+Point: B. Gives y−2 = (2/5)(x−1) or equivalent.
+Point: B. Estimates y = 2.04.
+Point: C. Considers both x = 0 and y = 3 as candidates.
+Point: C. Identifies (0, cube root of 5) as valid.
+Point: C. Rejects y = 3 by substitution, leaving no other point.
+Point: D. Differentiates again correctly, e.g. (x²+y²)y″ = 6−2y−4xy′−2y(y′)².
+Point: D. Obtains −6/125.
+Point: D. Justifies concave down using the negative second derivative.
+
+FRQ: A moving shadow. A 6-foot person walks on level ground beside an 18-foot lamp. Their distance from its base is x(t) = 12 + 8t − t² feet for 0 ≤ t ≤ 6 seconds. Let s be shadow length and D be distance from lamp to shadow tip.
+Part: A. Relate s and D to x using similar triangles.
+Part: B. Find s and its rate of change at t = 2 with units.
+Part: C. Find the tip’s speed and direction relative to the lamp at t = 5.
+Part: D. Find when and how far the tip is farthest from the lamp. Justify.
+Point: A. Sets up 6/18 = s/(x+s) or an equivalent proportion.
+Point: A. Derives s = x/2.
+Point: A. Derives D = 3x/2.
+Point: B. Gets s(2) = 12 feet.
+Point: B. Gives s′ = (8−2t)/2 or equivalent.
+Point: B. Gives s′(2) = 2 ft/s with correct units.
+Point: C. Differentiates D to obtain 12−3t.
+Point: C. Obtains speed 3 ft/s.
+Point: C. Correctly concludes the tip moves toward the lamp.
+Point: D. Finds t = 4 seconds.
+Point: D. Justifies via positive-to-negative derivative or correct endpoint comparison.
+Point: D. Gives the maximum distance of 42 feet.
+
+FRQ: Tank volume. At t = 0, 2, 4, 8, 16 minutes the measured volumes V are 11, 17, 20, 26, 29 liters respectively. A model is M(t) = 4t − (2/3)(t+1)^(3/2) + 12 on [0,24].
+Part: A. Use measurements at 2 and 4 to estimate V′(3) with units.
+Part: B. Find M′(3). Compare the two rates numerically.
+Part: C. Use the tangent at t = 3 to estimate M(4). Justify over- or underestimation.
+Part: D. Find and justify the time and volume of the absolute maximum of M.
+Point: A. Shows (20−17)/(4−2).
+Point: A. Gets 1.5 L/min with units.
+Point: B. Gives M′(t) = 4 − √(t+1).
+Point: B. Finds 2 L/min at 3.
+Point: B. Concludes the model rate is 0.5 L/min higher.
+Point: C. Computes M(3) = 56/3.
+Point: C. Gets the tangent estimate 62/3 liters.
+Point: C. Explains overestimation by concavity down on [3,4].
+Point: D. Sets 4 − √(t+1) = 0.
+Point: D. Gets 15 minutes.
+Point: D. Justifies the maximum via derivative signs or endpoint comparison.
+Point: D. Finds the maximum volume 88/3 liters.
+
+FRQ: A function and its inverse. Let f(x) = ln(1+x²) for x ≥ 0. Let g be its inverse on the range of f. Show reasoning.
+Part: A. Find f′, justify invertibility and find g(ln 5).
+Part: B. Find g′(ln 5) and the tangent to g at x = ln 5.
+Part: C. Find f″ and justify all inflection points on the domain.
+Part: D. Differentiate f(g(x)) = x twice and find g″(ln 5).
+Point: A. Finds f′ = 2x/(1+x²).
+Point: A. Justifies strict increase on the domain via positive derivative for x > 0.
+Point: A. Gives g(ln 5) = 2.
+Point: B. Finds f′(2) = 4/5.
+Point: B. Gets g′(ln 5) = 5/4.
+Point: B. Gives y−2 = (5/4)(x−ln 5).
+Point: C. Finds f″ = 2(1−x²)/(1+x²)².
+Point: C. Shows the second derivative changes sign from positive to negative at 1 and nowhere else on the domain.
+Point: C. Identifies (1, ln 2).
+Point: D. Derives f′(g(x))g′(x) = 1.
+Point: D. Derives f″(g(x))(g′(x))² + f′(g(x))g″(x) = 0.
+Point: D. Obtains 15/32.

@@ -1,0 +1,401 @@
+Title: AP Gov · Unit 5 Full Review
+
+Q: A museum displays three voting-rights exhibits in order: race, sex, and poll taxes in federal elections. Which amendments belong on the labels?
+A: 15th, 17th, 24th
+B: 15th, 19th, 24th
+C: 19th, 23rd, 26th
+D: 15th, 19th, 26th
+Answer: B
+Why: 5.1 · The 15th protects voting rights regardless of race, color or prior enslavement. The 19th addresses sex, the 24th federal poll taxes and the 26th age for citizens 18 and older.
+
+Q: Two reforms gave voters a direct say in choosing U.S. senators and gave Washington, D.C., a role in presidential elections. What changed?
+A: 17th for D.C. electors, 23rd for direct Senate elections
+B: 19th for direct Senate elections, 23rd for D.C. senators
+C: 17th for direct Senate elections, 24th for D.C. electors
+D: 17th for direct Senate elections, 23rd for D.C. electors
+Answer: D
+Why: 5.1 · State legislatures formerly chose senators. The 23rd Amendment gave D.C. presidential electors, which is why its three votes count in the Electoral College.
+
+Q: A county once had to obtain federal approval before changing its voting rules. Which part of that system did Shelby County v. Holder (2013) strike down?
+A: The formula used to identify jurisdictions subject to preclearance
+B: The Voting Rights Act’s nationwide ban on racial discrimination
+C: The constitutional ban on race-based denial of voting rights
+D: The provision establishing the preclearance procedure itself
+Answer: A
+Why: 5.1 · The Voting Rights Act of 1965 targeted barriers such as discriminatory literacy tests. Shelby County invalidated the coverage formula, leaving the preclearance provision and other protections on the books.
+
+Q: An 18-year-old registers while renewing a license. She votes for a challenger because of a promised tuition freeze. Which combination explains her eligibility, registration opportunity and choice?
+A: 24th Amendment, Motor Voter, prospective voting
+B: 26th Amendment, HAVA, retrospective voting
+C: 26th Amendment, Motor Voter, prospective voting
+D: 26th Amendment, Motor Voter, retrospective voting
+Answer: C
+Why: 5.1 · The 26th protects voters aged 18 and up. Motor Voter provides registration during license transactions, and a future promise makes the vote prospective. Judging a prior tuition increase would be retrospective.
+
+Q: Mia calculates that a tax increase will cost her $150 but save her $500 in bus fares. Leo chooses his party’s nominee in every race without comparing plans. Which models best explain their choices?
+A: Mia uses rational choice. Leo uses party-line voting.
+B: Mia uses retrospective voting. Leo uses prospective voting.
+C: Mia uses party-line voting. Leo uses rational choice.
+D: Mia uses prospective voting. Leo uses retrospective voting.
+Answer: A
+Why: 5.1 · Mia explicitly weighs personal benefits against costs, a $350 net gain. Leo uses party identification as a shortcut across the ballot.
+
+Q: A city has 12,000 voting-age residents, 10,000 eligible voters and 8,000 registered voters. It records 6,000 ballots. Which turnout figures use the correct denominators?
+A: 50% of eligible voters and 60% of registered voters
+B: 60% of adults and 75% of eligible voters
+C: 50% of adults and 80% of registered voters
+D: 60% of eligible voters and 75% of registered voters
+Answer: D
+Why: 5.2 · Divide 6,000 by 10,000 for eligible turnout and by 8,000 for registered turnout. The voting-age figure is 50% because it includes adults who cannot vote.
+
+Q: The 2016 table reports turnout of 46.1% for ages 18–29 and 70.9% for ages 65 and older. Which claim could earn the data-description point on an FRQ?
+A: Older adults cast 24.8% more ballots than younger adults.
+B: Turnout was 24.8 percentage points higher among the older group.
+C: Lower political efficacy caused the 24.8-point turnout gap.
+D: The older group gave the winning candidate 70.9% of its votes.
+Answer: B
+Why: 5.2 · Subtract the turnout rates, 70.9 − 46.1 = 24.8 percentage points. The table gives neither raw ballot counts nor candidate preferences, and it cannot identify a cause.
+
+Q: One citizen follows every council meeting but believes officials ignore people like her. Another has no interest in politics. A third wants to vote but cannot miss work. Which diagnosis fits each, in order?
+A: Apathy, low political efficacy, registration barrier
+B: Low political efficacy, scheduling barrier, apathy
+C: Low political efficacy, apathy, scheduling barrier
+D: Apathy, scheduling barrier, low political efficacy
+Answer: C
+Why: 5.2 · Belief in one’s influence is political efficacy. Apathy means lack of interest. Early or absentee voting could help the worker by reducing the cost of participating.
+
+Q: A voter arrives at the correct precinct but is missing from the registration list. Which procedure lets the voter cast a ballot while officials verify eligibility?
+A: Automatic registration through Motor Voter
+B: An Australian ballot under the secret-ballot system
+C: A provisional ballot under the Help America Vote Act
+D: Federal preclearance under the Voting Rights Act
+Answer: C
+Why: 5.2 · HAVA supports provisional voting when eligibility is disputed. An Australian ballot is a government-provided secret ballot, which addresses privacy rather than disputed eligibility.
+
+Q: A neighborhood association wants cleaner water. Which step would most clearly turn it into a political party rather than an interest group?
+A: Nominating candidates under its own label to win public office
+B: Endorsing a candidate who has already won a major-party nomination
+C: Sending water-quality experts to testify before a committee
+D: Asking members to contact legislators about a proposed bill
+Answer: A
+Why: 5.3 · Parties seek office under their own banner. Interest groups pressure officials and may endorse candidates. Elections let citizens choose leaders, while media carry information between the public and government.
+
+Q: Delegates adopt a transit proposal at a party convention. The party later wins the House. Which action shows how it can turn that platform into legislative influence?
+A: The national committee orders a final vote in the Senate.
+B: Convention delegates set the membership of House committees.
+C: State party chairs choose the agencies that must fund the plan.
+D: House majority leaders help select chairs and schedule the bill.
+Answer: D
+Why: 5.3 · A platform states priorities. A House majority gains influence over committees and floor time, though passage still faces other hurdles. The DNC and RNC coordinate party strategy between conventions.
+
+Q: After 1932, a coalition including organized labor and urban voters supported Democrats across several elections. Which evidence distinguishes a critical election followed by realignment from an ordinary victory?
+A: Different parties held the presidency and House for one term.
+B: A sizable bloc kept its new party allegiance for several cycles.
+C: Several groups weakened their party ties without switching.
+D: A nominee attracted unusually high turnout in a single election.
+Answer: B
+Why: 5.4 · A critical election can mark the start of a durable realignment. Weakening ties indicate dealignment. Different parties controlling the presidency and at least one chamber produce divided government.
+
+Q: Following the disputed 1968 Democratic convention, reforms broadened participation in delegate selection. Which change would a presidential hopeful have the strongest incentive to make?
+A: Invest more in winning primary voters directly.
+B: Focus exclusively on securing endorsements from party leaders.
+C: Postpone voter outreach until after the national convention.
+D: Replace the primary campaign with a drive to win electors.
+Answer: A
+Why: 5.4 · McGovern–Fraser reforms opened delegate selection to more participants, encouraging candidate-centered campaigns. Party leaders still play roles, including as Democratic superdelegates.
+
+Q: A class chart shows a higher share of Gen Z identifying as independent than the Silent Generation at one point in time. Which conclusion does the chart support on its own?
+A: Gen Z votes less often because its members have weaker party ties.
+B: Both generations have become less partisan over the past decade.
+C: Gen Z voters switch parties more frequently between elections.
+D: Gen Z respondents more often claimed an independent identity.
+Answer: D
+Why: 5.4 · The chart measures identification. Establishing dealignment requires evidence over time, while turnout and switching require separate evidence about behavior.
+
+Q: In the 2019 study in your notes, 81% of independents leaned toward a party and 43% called themselves moderate. Which voter best illustrates why the two measures matter?
+A: An independent who must change parties each election
+B: An independent with strong views who usually backs one party
+C: A partisan who becomes independent just by skipping a midterm
+D: A moderate who must be undecided because of a centrist ideology
+Answer: B
+Why: 5.4 · Independent describes identity, moderate describes ideology, and swing voter describes willingness to switch. A voter can dislike both labels yet consistently prefer one party’s candidates.
+
+Q: One new party breaks away after losing a major-party nomination. Another unites farmers burdened by debt during a downturn. How should the parties be classified, respectively?
+A: Ideological and splinter
+B: Single-issue and ideological
+C: Splinter and economic-protest
+D: Economic-protest and single-issue
+Answer: C
+Why: 5.5 · A breakaway faction forms a splinter party, as Roosevelt’s Progressives did in 1912. Financial distress drives economic protest. Other parties organize around one issue or a broad philosophy.
+
+Q: A wins 48%, B wins 46% and C wins 6%. Keeping the A and B voters fixed, which evidence would establish that C spoiled a victory for B?
+A: C received three times as many votes as the margin of victory.
+B: Without C, four of C’s six points would go to B and two to A.
+C: Without C, two points would go to B and four would abstain.
+D: Without C, four points would go to B and two would abstain.
+Answer: D
+Why: 5.5 · B would have 50 original votes per 100 against A’s 48. Giving A the other two votes instead would tie the race. The original margin alone reveals neither second choices nor abstention.
+
+Q: Ross Perot received about 19% of the national popular vote in 1992 but no electoral votes. What feature of the system best explains how that was possible?
+A: Candidates must win a national majority to earn electors.
+B: Dispersed votes can win no states under winner-take-all rules.
+C: Independents can win delegates but cannot receive electors.
+D: States divide their electors according to the national vote.
+Answer: B
+Why: 5.5 · Perot ran as an independent and won no state. Similarly, a 43–39–18 split in a single-member plurality district gives the seat to the 43% candidate. Proportional systems can reward dispersed support.
+
+Q: A transit party polls at 6% in a tight race. A major party adopts its cheaper-fares proposal and wins. The transit party loses votes. Which explanation best answers why someone might still support a minor party?
+A: Visible demand for an issue can push a rival to adopt it.
+B: An endorsement transfers supporters’ votes to the rival.
+C: The party earns a share of the seat based on early polling.
+D: Losing votes proves the party changed the election winner.
+Answer: A
+Why: 5.5 · Major parties have a reason to attract voters who care about an overlooked issue. A minor party can shape the agenda despite petition hurdles, scarce funding and pressure to vote strategically.
+
+Q: A transit association sends its engineer to testify, asks riders to call their own legislators, then recruits influential mayors to pressure lawmakers. Which sequence identifies the three tactics?
+A: Grassroots lobbying, direct lobbying, electioneering
+B: Direct lobbying, grasstops lobbying, grassroots lobbying
+C: Direct lobbying, grassroots lobbying, grasstops lobbying
+D: Electioneering, grassroots lobbying, direct lobbying
+Answer: C
+Why: 5.6 · Track who delivers the message. The association’s expert lobbies directly, ordinary constituents provide grassroots pressure, and prominent community leaders supply grasstops pressure.
+
+Q: A civil rights organization that is not a party to a lawsuit submits legal arguments to the court. It later publishes a scorecard endorsing candidates. Which tactics did it use?
+A: Direct lobbying and grassroots lobbying
+B: An amicus curiae brief and electioneering
+C: An amicus curiae brief and direct lobbying
+D: A test case filed as plaintiff and grasstops lobbying
+Answer: B
+Why: 5.6 · A friend-of-the-court brief lets an outside group contribute to litigation. A group uses electioneering when it tries to affect who wins office through endorsements or candidate ratings.
+
+Q: A highway committee, a transportation agency and road builders have exchanged funding, expertise and political support for years. Which change would most clearly move this arrangement toward an issue network?
+A: Riders and researchers join temporarily as projects arise.
+B: The same committee renews funding for the agency each year.
+C: Builders give more technical advice to the same officials.
+D: The three participants formalize their regular consultations.
+Answer: A
+Why: 5.6 · Stable exchanges among a committee, an agency and an organized interest form an iron triangle. An issue network has a broader, shifting membership organized around a particular debate.
+
+Q: Cleaner air benefits nonmembers too. To attract dues-paying members, a group offers discounts, monthly social events and a chance to advance its mission. Which incentives are these, in order?
+A: Solidary, material, purposive
+B: Material, purposive, solidary
+C: Purposive, solidary, material
+D: Material, solidary, purposive
+Answer: D
+Why: 5.7 · Discounts have material value, friendships provide solidary benefits and satisfaction from helping a cause is purposive. These incentives help a group overcome free riding.
+
+Q: A proposed rule would save a million consumers $1 each and cost ten firms $100,000 each. Why might a trade association opposing the rule organize more effectively?
+A: The total cost to firms exceeds the total savings to consumers.
+B: Consumers must join an association before receiving the savings.
+C: Firms have large stakes. Consumers can gain without acting.
+D: A trade association represents government agencies seeking grants.
+Answer: C
+Why: 5.7 · Both sides have $1 million at stake in total, but the benefits are diffuse and the costs concentrated. A trade association represents firms in an industry. A lobby for cities seeking grants is intergovernmental.
+
+Q: A student uses Federalist No. 10 to defend pluralism. Which finding would best support a counterargument about upper-class bias?
+A: Many competing factions make it harder for one to dominate.
+B: Wealthy groups sustain access that poorer groups cannot afford.
+C: Conflicting demands from many groups repeatedly stall a decision.
+D: A coalition dissolves after achieving its limited policy goal.
+Answer: B
+Why: 5.7 · Madison’s large republic makes competing factions a check on dominance. Unequal resources can still skew access toward wealthy interests. Gridlock from competing demands illustrates hyperpluralism.
+
+Q: A former agency director becomes a lobbyist for a regulated industry. The association collects separate checks from members and delivers them together to a candidate. Which concepts apply?
+A: Grassroots lobbying and a single PAC contribution
+B: Direct lobbying and a single independent expenditure
+C: The revolving door and a super PAC expenditure
+D: The revolving door and bundling
+Answer: D
+Why: 5.7 · Moving between public service and lobbying raises revolving-door concerns about conflicts of interest. Bundling aggregates individual donations to show collective support.
+
+Q: A candidate secures endorsements and hires staff before any votes are cast. A state then shifts its primary earlier to attract candidate visits. What are these two developments called?
+A: The invisible primary and front-loading
+B: Front-loading and the invisible primary
+C: A caucus and the national convention
+D: A closed primary and Super Tuesday
+Answer: A
+Why: 5.8 · The invisible primary is the competition for money, staff and support before voting. States front-load contests to gain influence. Super Tuesday is a day when many states hold contests.
+
+Q: An unaffiliated voter works evenings and cannot attend a lengthy party meeting. Which nomination process lets this voter choose one party’s contest without first registering with that party or attending a meeting?
+A: A closed primary
+B: A closed caucus
+C: An open primary
+D: An open caucus
+Answer: C
+Why: 5.8 · Open primaries let voters choose a party contest regardless of affiliation. Closed primaries restrict participation by membership. Caucuses involve meetings, which can create a time barrier even if open.
+
+Q: A candidate has 260 electoral votes. One remaining winner-take-all state has eight House seats. The candidate takes 47% there, ahead of rivals at 45% and 8%. What happens?
+A: The candidate reaches 268 because only House seats count.
+B: The candidate reaches 270 and wins an electoral majority.
+C: The candidate remains at 260 because 47% is below a majority.
+D: The candidate receives about 47% of the state’s ten electors.
+Answer: B
+Why: 5.8 · Eight House seats plus two senators yield ten electors. A statewide plurality wins all ten here. The national total is 435 + 100 + 3 for D.C. = 538, so 270 wins.
+
+Q: Which statement accurately links the presidential nomination process to the general election?
+A: Primary voters choose electors who write the party platform.
+B: Convention delegates cast electoral votes based on turnout.
+C: Delegates nominate candidates. November voters choose electors.
+D: November voters choose delegates to nominate the president.
+Answer: C
+Why: 5.8 · Delegates nominate the candidate. Electors later cast formal votes for president. Maine and Nebraska allocate some by district. State-based allocation allows a national popular-vote loser to win, as in 2016.
+
+Q: A midterm ballot has a U.S. House race but no U.S. Senate race. Which explanation fits the regular congressional election cycle?
+A: House terms are four years. Senators run in presidential years.
+B: Only open Senate seats appear during a midterm election.
+C: House members run statewide. Senators run by district.
+D: All House seats are up every two years. Senate terms are staggered.
+Answer: D
+Why: 5.9 · All 435 House seats have two-year terms. Senators serve statewide for six years, with roughly a third of the 100 seats up every two years. A given state may have no regular Senate race that year.
+
+Q: Mapmakers concentrate opposing voters in a few districts where they win by huge margins. Elsewhere they divide a remaining opposition community among several districts. What are these tactics, in order?
+A: Packing and cracking
+B: Cracking and packing
+C: Packing and split-ticket voting
+D: Cracking and the coattail effect
+Answer: A
+Why: 5.9 · Packing concentrates opponents into a few seats. Cracking splits them so they struggle to win elsewhere. Both forms of gerrymandering can create safe seats where the primary matters most.
+
+Q: A chart shows 103 House toss-ups in 1992 and 25 in 2016. Which claim is supported by the chart alone?
+A: Gerrymandering caused the entire decline in competitive seats.
+B: There were 78 fewer toss-ups. The cause remains uncertain.
+C: The share of toss-ups fell by 78 percentage points.
+D: Exactly 78 incumbents won because of casework.
+Answer: B
+Why: 5.9 · The chart counts seats, so 103 − 25 = 78 fewer toss-ups. To estimate redistricting’s effect, you would need evidence separating it from other factors such as incumbency advantages.
+
+Q: A popular presidential nominee draws voters who also elect her party’s House candidates. Two years later her party loses seats. Which interpretation best fits both elections?
+A: A coattail effect followed by a common midterm pattern
+B: Split-ticket voting followed by a common midterm pattern
+C: A coattail effect followed by proof of a lasting realignment
+D: Split-ticket voting followed by proof of a lasting realignment
+Answer: A
+Why: 5.9 · Coattails help same-party candidates. Split tickets divide votes across parties. Midterms usually attract fewer voters, and the president’s party often loses seats. One loss cannot establish lasting realignment.
+
+Q: A survey finds that some independent renters are undecided and rank housing first. Others support the candidate but lack voting information. The candidate has a housing plan. How should the campaign adapt?
+A: Give both groups reminders because independents rarely vote.
+B: Emphasize party loyalty because independents share an ideology.
+C: Remind undecided voters to vote and pitch the plan to supporters.
+D: Pitch the plan to undecided voters and send supporters poll times.
+Answer: D
+Why: 5.10 · The housing proposal gives undecided renters an issue-based reason to choose the candidate. Voting information reduces a practical barrier for existing supporters. That connects each action to its intended effect.
+
+Q: A campaign combines past voter contacts in a database, as in Project Narwhal. It wants to test a message, recruit canvassers and build a war chest. Which teams should lead these tasks, respectively?
+A: Pollsters and consultants, field organizers, finance staff
+B: Field organizers, communications staff, pollsters
+C: Finance staff, pollsters and consultants, field organizers
+D: Communications staff, finance staff, field organizers
+Answer: A
+Why: 5.10 · Pollsters and consultants test messages. Field teams organize voter contact, and finance staff raise funds. The manager sets priorities and budgets, while communications staff handle press and rapid responses.
+
+Q: A campaign buys a 30-second ad and holds a rally that a station covers for free. The station focuses on a protest outside. What trade-off does this illustrate?
+A: Reporters control paid ads. Campaigns control earned coverage.
+B: Rally coverage is paid media because organizing costs money.
+C: Paid ads give control. Earned coverage can take a surprise angle.
+D: Both are earned media because the campaign initiated the events.
+Answer: C
+Why: 5.10 · The campaign buys ad space and controls the ad. Coverage it earns through newsworthiness can stretch its budget, but reporters choose the focus. A negative message can also alienate voters.
+
+Q: A researcher wants the law and amendments that expanded federal disclosure rules and created the FEC, followed by the law that restricted national party soft money. Which pair fits?
+A: BCRA, then FECA and its amendments
+B: FECA and its amendments, then BCRA
+C: FECA and its amendments, then HAVA
+D: HAVA, then the National Voter Registration Act
+Answer: B
+Why: 5.11 · FECA (1971) and its 1974 amendments established the federal regulatory framework and the FEC. BCRA (McCain–Feingold, 2002) restricted national party soft money and certain election ads.
+
+Q: A historian compares a regulated contribution to a federal candidate with funds once raised outside federal limits for general party activities. What were these categories called, respectively?
+A: Soft money and dark money
+B: Dark money and hard money
+C: Soft money and hard money
+D: Hard money and soft money
+Answer: D
+Why: 5.11 · Hard money follows federal contribution rules. Soft money historically went outside federal limits for party activities. Dark money describes difficulty tracing the original donors.
+
+Q: Congress limits how much an individual may donate directly to a candidate and how much the individual may spend on an independent ad. Which outcome matches Buckley v. Valeo (1976)?
+A: Uphold both limits because each payment could affect the election.
+B: Strike down both limits because each payment communicates support.
+C: Uphold limits on contributions and reject them on independent ads.
+D: Reject limits on contributions and uphold them on independent ads.
+Answer: C
+Why: 5.11 · Buckley treated spending to express political views as protected speech. The Court allowed limits on direct donations to address corruption concerns while protecting independent expenditures.
+
+Q: A nonprofit corporation wanted to distribute a film critical of Hillary Clinton through video on demand near a primary. Which constitutional issue did Citizens United v. FEC address?
+A: May Congress curb independent speech over corporate funding?
+B: May Congress limit direct corporate donations to a candidate?
+C: Could a party exclude independents from a closed primary?
+D: Must a broadcaster give competing candidates equal airtime?
+Answer: A
+Why: 5.11 · The film was independent advocacy funded by a corporation. The 2010 decision protected independent corporate and union political spending under the First Amendment.
+
+Q: A student claims Citizens United makes it unconstitutional to require an independent political ad to identify its sponsor. Which response best describes the ruling?
+A: The Court protected only individuals and kept the film ban.
+B: The Court protected independent ads but upheld disclosure rules.
+C: The Court struck both the spending ban and the disclaimer rules.
+D: The Court upheld the spending ban but struck disclosure rules.
+Answer: B
+Why: 5.11 · The majority found less risk of exchanging money for official favors when advocacy is independent. Disclosure and disclaimer provisions survived, and limits on direct contributions remained a separate issue.
+
+Q: A union’s traditional PAC plans a direct contribution within federal limits. A super PAC offers to let the candidate approve its ad script. Which assessment is correct?
+A: Both are allowed because the committees use separate accounts.
+B: Both are barred because the committees seek the same outcome.
+C: The donation is allowed, but script approval means coordination.
+D: The donation is barred, but script approval is independent.
+Answer: C
+Why: 5.11 · A traditional PAC can give directly within limits. A super PAC can raise and spend unlimited amounts independently, but candidate control of the script amounts to coordination. It also cannot donate directly.
+
+Q: For a week, editors lead with school funding instead of traffic. Two outlets then call the same bill “tax relief” and “classroom cuts.” Which pair describes the effects on the audience?
+A: Framing raises prominence. Agenda setting shapes interpretation.
+B: Watchdog reporting raises prominence. Scorekeeping shapes views.
+C: Narrowcasting sets priorities. Horse-race coverage shapes views.
+D: Agenda setting raises prominence. Framing shapes interpretation.
+Answer: D
+Why: 5.12 · Editors act as gatekeepers by choosing which topics get attention. The contrasting labels direct attention to different consequences of the same bill, which is framing.
+
+Q: Two debate recaps use the same amount of airtime. Which segment most clearly illustrates the media’s scorekeeper role and its main trade-off?
+A: A fact-check exposes a false claim but cuts audience questions.
+B: A poll update tracks gains but crowds out policy comparisons.
+C: An editorial backs a plan but gives little space to opponents.
+D: An interview covers costs but skips how the vote was scheduled.
+Answer: B
+Why: 5.12 · Horse-race journalism measures who is ahead and how positions change. It can crowd out substantive policy differences even when the polling data are accurate.
+
+Q: Officials deny giving contracts to political donors. Reporters examine procurement records, interview employees and publish evidence that prompts a hearing. Which interpretation best fits?
+A: Scorekeeping uses public records to forecast the next election.
+B: Paid media lets the agency determine how the story is presented.
+C: An editorial gives the newspaper’s position on contract reform.
+D: Watchdog reporting tests official claims and can spur oversight.
+Answer: D
+Why: 5.12 · Investigative reporting can uncover misconduct and prompt official action. Watergate coverage illustrates an adversarial press testing the government’s account against independent evidence.
+
+Q: Ad X names its donors but appears only to a small online audience. Ad Y runs widely, yet the public cannot trace its original funders. Which distinction applies?
+A: X illustrates a targeted dark ad. Y illustrates dark money.
+B: X illustrates dark money. Y illustrates a targeted dark ad.
+C: Both illustrate dark money because both are political ads.
+D: Both illustrate narrowcasting because both discuss a single issue.
+Answer: A
+Why: 5.13 · Audience targeting concerns who sees an ad. Dark money concerns who paid. A narrow audience can make conflicting appeals harder to detect even when the sponsor is known.
+
+Q: A news service tailors stories to a niche audience. Subscribers click agreeable headlines, and the service produces more of them to retain subscriptions. Which consequence best fits this pattern?
+A: More channels guarantee more viewpoints for each subscriber.
+B: Viewer choice produces a common agenda across news outlets.
+C: Clicks and confirmation bias can reinforce selective exposure.
+D: Targeting requires online outlets to give rival views equal space.
+Answer: C
+Why: 5.13 · Narrowcasting serves a specific audience. Consumers favoring familiar views can reward outlets that reinforce them. The same platforms can make organizing easier while also increasing polarization.
+
+Q: Ten sites owned by one company repost a brief clip about a Supreme Court decision. Which step would best test the claim that the ruling swept away every restriction?
+A: Count each repost as independent support and compare likes.
+B: Check the ruling, full clip, date and independent reporting.
+C: Treat the most popular op-ed as a neutral account of the ruling.
+D: Treat agreement among the ten headlines as proof of the holding.
+Answer: B
+Why: 5.13 · Courts explain rulings in written decisions, while a sound bite can omit limits. Reposts may share a single source. Reporting describes events, analysis interprets them and commentary argues a position.
+
+Q: A student claims the FCC’s Fairness Doctrine requires a broadcaster today to air contrasting views on a controversial policy. Which correction best fits the history in your notes?
+A: It covered newspaper editorials and ended when cable news began.
+B: It still covers digital platforms that distribute political news.
+C: It applied to broadcasters and ended in 1987.
+D: It still requires identical airtime for every opinion on TV.
+Answer: C
+Why: 5.13 · The former doctrine called for broadcasters to cover controversial public issues and present contrasting views. The FCC regulates broadcasting, but the doctrine ended in 1987.

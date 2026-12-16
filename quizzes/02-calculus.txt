@@ -1,0 +1,161 @@
+Title: AP Calculus · Practice Midterm
+
+Q: Evaluate lim (x → 3) (x² − 9)/(x − 3).
+A: 0
+B: 3
+C: 6
+D: Does not exist
+Answer: C
+Why: Factor x² − 9 = (x − 3)(x + 3). For x ≠ 3, the quotient equals x + 3. As x approaches 3, the height approaches 6. The missing point does not change the limit.
+
+Q: Evaluate lim (x → 4) (√(x + 5) − 3)/(x − 4).
+A: 1/6
+B: 1/3
+C: 3
+D: 6
+Answer: A
+Why: Multiply by the conjugate √(x + 5) + 3 above and below. The new numerator is x + 5 − 9 = x − 4. Cancel it to get 1/(√(x + 5) + 3), which approaches 1/6.
+
+Q: What is lim (x → −∞) √(9x² + 4)/(2x + 1)?
+A: −9/2
+B: −3/2
+C: 3/2
+D: 9/2
+Answer: B
+Why: Write the numerator as |x|√(9 + 4/x²). Divide by x above and below. Since x < 0, the factor |x|/x = −1. The remaining quotient tends to 3/2, giving −3/2.
+
+Q: For x ≠ 0, let p(x) = x² sin(1/x²). What is lim (x → 0) p(x)?
+A: −1
+B: 1
+C: Does not exist
+D: 0
+Answer: D
+Why: Sine stays between −1 and 1. Multiplying by x² gives −x² ≤ p(x) ≤ x². Both bounds approach zero, so the squeeze theorem gives a limit of zero.
+
+Q: The graph of f consists of straight segments joining (−1, 4) to (1, 2) to (2, 4), including all endpoints. Which statement is true at x = 1?
+A: f has a jump.
+B: f is continuous but not differentiable.
+C: f is differentiable with slope −1.
+D: f is differentiable with slope 0.
+Answer: B
+Why: Both pieces meet at (1, 2). The left slope is (2 − 4)/(1 − (−1)) = −1. The right slope is (4 − 2)/(2 − 1) = 2. The heights match but the slopes disagree, giving a corner.
+
+Q: The function f is differentiable and one-to-one. At x = −2, 1, 3 the values of f are −3, −2, 1 and the values of f′ are 3, 4, 1/2, respectively. If g = f⁻¹, what is g′(−2)?
+A: 3
+B: 1/3
+C: 4
+D: 1/4
+Answer: D
+Why: The output −2 belongs to input 1, so g(−2) = 1. Differentiate f(g(x)) = x to get g′(−2) = 1/f′(1) = 1/4.
+
+Q: Let f(x) = x³ − 5x² + 4x. Evaluate lim (h → 0) [f′(2 + h) − f′(2)]/h.
+A: −4
+B: 2
+C: 6
+D: 12
+Answer: B
+Why: The difference quotient acts on f′, so it equals f″(2). Since f′(x) = 3x² − 10x + 4 and f″(x) = 6x − 10, the answer is 12 − 10 = 2.
+
+Q: If y = (x² + sin(2x))⁴, which expression equals dy/dx?
+A: 4(x² + sin(2x))³(2x + 2cos(2x))
+B: 4(x² + sin(2x))³(2x + cos(2x))
+C: 4(2x + 2cos(2x))³
+D: 4(x² + sin(2x))³
+Answer: A
+Why: Let u = x² + sin(2x). The outside gives 4u³. The inside gives u′ = 2x + 2cos(2x). Multiply the two. The factor 2 before cosine comes from differentiating 2x.
+
+Q: If f(x) = x arctan(x), what is f′(1)? Use radians.
+A: 1/2
+B: π/4
+C: π/4 + 1/2
+D: π/4 − 1/2
+Answer: C
+Why: Use the product rule to get f′(x) = arctan(x) + x/(1 + x²). At x = 1, the first term is π/4 and the second is 1/2. Both terms are needed.
+
+Q: For y = arcsin(ln(x³)), what is the slope at x = 1?
+A: 0
+B: 1
+C: 2
+D: 3
+Answer: D
+Why: For u = ln(x³), use u′ = 3x²/x³ = 3/x. At x = 1, u = 0 and u′ = 3. The slope is u′/√(1 − u²) = 3.
+
+Q: The graph of f(x) = x² e^(kx) has a horizontal tangent at x = 4. What is k?
+A: −1/2
+B: −1/4
+C: 1/4
+D: 1/2
+Answer: A
+Why: The product rule gives f′(x) = x e^(kx)(2 + kx). At x = 4 the factor 4e^(4k) is positive, so 2 + 4k = 0. Solving gives k = −1/2.
+
+Q: A particle has position s(t) = sin(t) + cos(t) for 0 ≤ t ≤ 2π. When does it first come to rest?
+A: 0
+B: π/6
+C: π/4
+D: 3π/4
+Answer: C
+Why: Velocity is v(t) = cos(t) − sin(t). Set it equal to zero. The first nonnegative angle where sine and cosine agree is π/4. A zero of position would answer a different question.
+
+Q: At which inputs does f(x) = x/(x + 3) have a tangent of slope 1/3?
+A: 0 only
+B: −6 only
+C: −3 and 3
+D: −6 and 0
+Answer: D
+Why: The quotient rule gives f′(x) = 3/(x + 3)². Equating this to 1/3 gives (x + 3)² = 9. Both signs are possible, so x + 3 = ±3 gives x = −6 or x = 0.
+
+Q: Suppose h is continuous on [1, 7] and differentiable on (1, 7), with h(1) = −2 and h(7) = 16. Which conclusion must hold?
+A: h′(4) = 3.
+B: h′(c) = 3 for some c in (1, 7).
+C: h′(c) = 6 for some c in (1, 7).
+D: h′(1) = h′(7).
+Answer: B
+Why: The secant slope is (16 − (−2))/(7 − 1) = 18/6 = 3. The Mean Value Theorem guarantees that slope at some interior input. It does not specify the midpoint or require endpoint derivatives.
+
+Q: If y = x e^(2x), what is the value of y″ at x = 0?
+A: 4
+B: 2
+C: 1
+D: 0
+Answer: A
+Why: First, y′ = (1 + 2x)e^(2x). Apply the product rule again. Then y″ = 2e^(2x) + 2(1 + 2x)e^(2x) = (4 + 4x)e^(2x). At zero this is 4.
+
+Q: Let y = (x² + 1)^x. What is y′ at x = 1?
+A: 2
+B: 2 ln 2
+C: 2(1 + ln 2)
+D: 1 + ln 2
+Answer: C
+Why: Take logs to get ln y = x ln(x² + 1). Differentiate to obtain y′/y = ln(x² + 1) + 2x²/(x² + 1). At x = 1, y = 2, so y′ = 2(ln 2 + 1).
+
+Q: For y = arcsec(2x), what is y′ at x = −1? Use the principal range [0, π] excluding π/2.
+A: −1/√3
+B: 1/√3
+C: 2/√3
+D: Undefined
+Answer: B
+Why: For u = 2x, the derivative of arcsec is u′/(|u|√(u² − 1)). At x = −1, u = −2 and u′ = 2. This gives 2/(2√3) = 1/√3. The absolute value keeps the sign positive.
+
+Q: A solution of y′ = 3x − 2y passes through (1, 2). What is y″ at that point?
+A: −1
+B: 1
+C: 3
+D: 5
+Answer: D
+Why: At (1, 2) the slope is 3 − 4 = −1. Take another derivative to get y″ = 3 − 2y′. Substitution gives 3 − 2(−1) = 5.
+
+Q: A differentiable function satisfies f′(x) = (x + 1)²(x − 3). Which statement is true?
+A: Local maximum at x = −1 only.
+B: Local minima at both −1 and 3.
+C: Local minimum at x = 3 only.
+D: Local maximum at x = 3 only.
+Answer: C
+Why: The squared factor stays positive on both sides of −1, so the derivative stays negative there. At 3, the factor x − 3 changes from negative to positive. Only 3 gives a local minimum.
+
+Q: The graph of f′ is a downward-opening parabola with vertex (0, 4) and x-intercepts −2 and 2. On which interval is f both increasing and concave down?
+A: (0, 2)
+B: (−2, 0)
+C: (2, 3)
+D: (−3, −2)
+Answer: A
+Why: Increasing means f′ > 0. Concave down means f′ is decreasing. The graph of the derivative is above the axis and falling on (0, 2).

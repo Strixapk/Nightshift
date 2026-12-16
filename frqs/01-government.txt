@@ -1,0 +1,38 @@
+Title: AP Government · Unit 5
+FRQ: Independent voters. A larger share of Gen Z than of the Silent Generation identifies as independent in a single survey.
+Part: A. Describe the pattern and one limit on what you can infer.
+Part: B. Explain why party labels may be less useful to a campaign.
+Part: C. Give a concrete example of how the campaign could adapt its message and explain why the change could influence support.
+Point: A. Correctly compares the shares identifying as independent across the two named generations.
+Point: A. Identifies a valid limit, such as no evidence about turnout, moderation, switching parties, or change over time.
+Point: B. Explains why the independent label gives little information about a voter’s preferred candidate, even if they lean toward one party.
+Point: C. Identifies an audience and a concrete candidate-centered issue message, such as a housing supply proposal for undecided renters.
+Point: C. Links the proposed message to a specific interest or benefit that could affect that audience’s choice independently of party loyalty.
+
+FRQ: Third parties. In a plurality election, A gets 48%, B gets 46% and C gets 6%. C ran on a plan for cheaper student transit.
+Part: A. Identify the winner and explain why.
+Part: B. Explain how C could still influence policy without winning.
+Part: C. Explain why the totals alone cannot establish a spoiler effect. Give one numerical scenario where C changed the winner.
+Point: A. Identifies A because A won the most votes even though the share is below a majority.
+Point: B. Explains that a major candidate could adopt cheaper transit or a similar policy to attract C’s supporters, putting the issue on the agenda.
+Point: C. Identifies the missing counterfactual about how C’s voters would otherwise vote or abstain.
+Point: C. Supplies a valid numerical scenario in which B wins without C, such as all six points moving to B for 52–48.
+
+FRQ: Participation. In 2016, turnout was 46.1% for ages 18–29 and 70.9% for ages 65 and older. A campaign has strong support among younger voters. A student group seeks expanded early voting.
+Part: A. Compare turnout using both values and compute the gap.
+Part: B. Explain how the campaign could respond to the survey and turnout data.
+Part: C. Explain how the group could use grassroots lobbying.
+Point: A. Reports both turnout rates with the right age groups and identifies older adults as having higher turnout.
+Point: A. Calculates 24.8 percentage points, distinguishing a difference in rates from a percent change.
+Point: B. Describes a mobilization tactic and explains how lowering a specific barrier could get existing young supporters to vote.
+Point: C. Shows students contacting their own lawmakers about early voting and explains how constituent pressure could influence those lawmakers.
+
+FRQ: Campaign finance. A corporation pays for its own ad supporting a federal candidate. A super PAC separately wants the campaign to approve its script.
+Part: A. Identify the constitutional principle and holding of Citizens United v. FEC (2010) relevant to the corporation.
+Part: B. Explain the majority’s reasoning about corruption.
+Part: C. Apply the independence rule to the super PAC and distinguish its powers from those of a traditional PAC.
+Point: A. Correctly invokes the First Amendment’s protection of political speech.
+Point: A. Applies the holding to independent political spending by a corporation, without claiming a right to unlimited direct candidate donations.
+Point: B. Explains that spending independent of the candidate presents a different risk of exchanging money for official favors than direct contributions.
+Point: C. Explains why campaign approval of the script would undermine the independence required of the super PAC.
+Point: C. Distinguishes a traditional PAC’s limited direct contributions from a super PAC’s unlimited independent spending and ban on direct candidate contributions.

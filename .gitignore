@@ -1,0 +1,23 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.tmp
+.*progress*.json
+.env*
+*.pem
+*.key
+*.exe
+*.update
+*.zip
+dist/
+tools/
+codex-home/
+release-local/
+# Share only the original starter decks. Imports can contain personal notes.
+quizzes/*
+!quizzes/01-government.txt
+!quizzes/02-calculus.txt
+!quizzes/03-gov-unit-5-full.txt
+frqs/*
+!frqs/01-government.txt
+!frqs/02-calculus.txt

@@ -1,0 +1,14 @@
+Create a Nightshift terminal free-response practice set from my material below. Use only the facts and evidence in my material. Preserve any supplied questions, keys and scoring criteria. Otherwise write original AP-style application, comparison, data or reasoning tasks. Cover the main topics without repeating questions. Make each question self-contained and give any needed data in the question. Use plain Unicode math.
+
+Return a downloadable UTF-8 .txt file. If file creation is unavailable, return just the file text in one code block. Follow this structure exactly, replacing the sample with my material.
+
+Title: Course and unit
+FRQ: A brief scenario and the question
+Part: A. Identify the relevant concept.
+Part: B. Explain how it accounts for the outcome.
+Point: A. Names the specific correct concept or a valid equivalent.
+Point: B. Uses the correct causal mechanism and connects it to the stated outcome.
+
+Repeat FRQ, optional Part lines and required Point lines for each new question. Use one physical line per field. Each Point line is worth exactly one point. Write concrete, independently assessable rubric criteria with the correct reasoning, numerical result or examples of acceptable evidence. Match the rubric to the question, allow valid alternatives and check the math. Keep answers out of the FRQ and Part lines. No extra fields or multiple choice.
+
+My material:

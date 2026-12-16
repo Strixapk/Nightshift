@@ -1,0 +1,26 @@
+name: Windows release check
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  launch:
+    runs-on: windows-latest
+    timeout-minutes: 4
+    steps:
+      - name: Launch the published executable and render both libraries
+        shell: pwsh
+        env:
+          NIGHTSHIFT_SMOKE_TEST: '1'
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if ($env:TAG -notmatch '^v[0-9]+$') { throw 'Unexpected release tag' }
+          $url = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/$env:TAG/Nightshift.exe"
+          curl.exe -fsSL --retry 3 $url -o Nightshift.exe
+          if ($LASTEXITCODE) { throw 'Download failed' }
+          $process = Start-Process -FilePath .\Nightshift.exe -PassThru
+          if (-not $process.WaitForExit(60000)) { throw 'Launch timed out' }
+          $result = Get-Content "$env:LOCALAPPDATA\Nightshift\smoke-ok.txt" -Raw -ErrorAction Stop
+          if ($process.ExitCode -ne 0 -or "v$result" -ne $env:TAG) { throw 'Wrong build or launch failed' }
+          Write-Output "Launched $env:TAG and rendered both libraries."

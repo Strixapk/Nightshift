@@ -1,0 +1,97 @@
+Title: AP Government · Unit 5
+
+Q: A voter says the mayor fixed the roads and deserves another term. Which voting model best fits this reasoning?
+A: Prospective voting
+B: Party-line voting
+C: Retrospective voting
+D: Rational choice voting
+Answer: C
+Why: The voter judges the mayor by a past result. A promise to repair the roads next term would be a prospective reason.
+
+Q: A state lets residents register to vote when renewing a driver’s license. Which law and effect does this illustrate?
+A: Motor Voter makes registration easier.
+B: HAVA offers a provisional ballot.
+C: The 26th Amendment protects younger voters.
+D: The 24th Amendment eliminates a poll tax.
+Answer: A
+Why: Motor Voter offers registration during license transactions. Combining those tasks removes a barrier to participation.
+
+Q: A bloc of voters shifts its loyalty from one party to another for several elections. What has occurred?
+A: Dealignment
+B: Mobilization
+C: Grassroots lobbying
+D: Realignment
+Answer: D
+Why: Realignment is a lasting shift in party loyalty. In dealignment, party ties weaken without a stable move to another party.
+
+Q: A party wins 20% of the vote in every House district but earns no seats. Which feature of House elections explains this?
+A: The Electoral College assigns seats by state.
+B: Each district awards its seat to the candidate with the most votes.
+C: Each party receives seats in proportion to its national vote.
+D: Each winner must earn more than half the nationwide vote.
+Answer: B
+Why: Under single-member plurality rules, a party that finishes behind a rival in every district wins no seats, even with substantial support overall.
+
+Q: A union asks members to contact Congress. A nonmember benefits from the resulting law without contributing. Which two concepts apply, in order?
+A: Grassroots lobbying and free riding
+B: Direct lobbying and free riding
+C: Grassroots lobbying and casework
+D: Direct lobbying and casework
+Answer: A
+Why: Members pressure lawmakers as constituents, which makes the effort grassroots. The nonmember enjoys a benefit without sharing its cost.
+
+Q: Which three actors form an iron triangle?
+A: A political party, a news outlet and an interest group
+B: A congressional committee, a court and a political party
+C: A congressional committee, a bureaucratic agency and an interest group
+D: A presidential campaign, a bureaucratic agency and a court
+Answer: C
+Why: The committee, agency and interest group maintain a close policy relationship. An issue network has a wider, changing set of participants.
+
+Q: Both states use winner-take-all rules. Why might a candidate visit a tied state with 10 electors instead of a safe state with 30?
+A: A larger victory in a safe state reduces its electoral votes.
+B: A small shift could win 10 electors, while a larger safe-state margin adds none.
+C: A tied state automatically splits its electors evenly.
+D: Safe states award electors in proportion to the popular vote.
+Answer: B
+Why: A single visit might tip the close state. The candidate already expects to win all 30 electors in the safe state.
+
+Q: Why might a House member in a safe district worry more about the primary than the general election?
+A: Only the general election allows candidates from the same party to compete.
+B: The primary determines the district’s electoral votes.
+C: Incumbents cannot use casework to build goodwill in a safe district.
+D: The district favors the member’s party, so winning its nomination may be harder.
+Answer: D
+Why: Another candidate from the same party may be the strongest threat. That gives the incumbent a reason to pay attention to active primary voters.
+
+Q: A super PAC plans to spend independently on ads and donate money directly to a candidate. Which part is prohibited?
+A: Only the direct donation
+B: Only the independent ad spending
+C: Both activities
+D: Neither activity
+Answer: A
+Why: A super PAC can spend unlimited amounts independently. It cannot contribute directly to a candidate or coordinate that spending with the campaign.
+
+Q: What First Amendment reasoning did the majority use in Citizens United v. FEC?
+A: All direct donations to candidates must be unlimited.
+B: Independent advocacy is protected speech and poses a different risk of exchanging money for favors than direct contributions.
+C: The government must fund every candidate’s campaign equally.
+D: Corporate political messages are protected only if a campaign approves them.
+Answer: B
+Why: The majority treated independent political advocacy as protected speech. Its reasoning distinguished that spending from direct contributions to candidates.
+
+Q: A channel focuses on who leads in the polls. A viewer seeks only clips that agree with his beliefs. Which concepts apply, in order?
+A: Watchdog reporting and framing
+B: Agenda setting and political efficacy
+C: Horse-race journalism and confirmation bias
+D: Framing and mobilization
+Answer: C
+Why: Horse-race coverage tracks who is ahead. Selecting evidence that supports an existing belief shows confirmation bias.
+
+Q: A campaign has strong support but expects many supporters to stay home. Which tactic best addresses the problem?
+A: Persuade undecided voters with a new policy proposal.
+B: Commission a poll about which candidate is ahead.
+C: Recruit a different nominee to broaden the party’s appeal.
+D: Text supporters their polling locations and help them plan when to vote.
+Answer: D
+Why: Mobilization helps people who already support the candidate turn out. A reminder or a voting plan can remove a practical barrier.

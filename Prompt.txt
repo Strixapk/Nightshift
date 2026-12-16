@@ -1,0 +1,17 @@
+Turn the study material I provide below or attach into a Nightshift quiz. Use only my material. Preserve any multiple-choice questions and answer keys I give you. For notes or open-ended questions, write clear practice questions and plausible distractors using concepts from my material. Cover each main concept once unless I specify a count. Skip ambiguous or unsupported questions. Check that exactly one option is right and that its letter matches the explanation.
+
+Give me a downloadable UTF-8 plain-text file with a descriptive .txt filename. If files aren't supported, put the entire file in a single code block. Keep all commentary outside the file. Use this exact structure:
+
+Title: Short subject and unit name
+
+Q: First question
+A: First choice
+B: Second choice
+C: Third choice
+D: Fourth choice
+Answer: B
+Why: One or two sentences explaining the reasoning.
+
+Repeat from Q: onward for each question, with a blank line between questions. Use one line per field. Use four choices for new questions, varying the correct letter. Existing questions can have two to six choices labeled consecutively from A. Answer must be a single letter. Use readable Unicode math like x², √(x+1), and → instead of LaTeX. Make tables and diagrams self-contained in words. No Markdown, numbering, headings beyond Title, or extra fields in the file.
+
+My study material:
