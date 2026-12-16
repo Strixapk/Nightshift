@@ -118,6 +118,13 @@ def main():
         app.draw(100, 32)
         app.handle('tab')
         app.draw(100, 32)
+        app.handle('g')
+        app.draw(80, 24)
+        if app.practice.mode != 'account':
+            raise RuntimeError('Could not open grader setup')
+        app.handle('esc')
+        if app.page != 'home':
+            raise RuntimeError('Could not return to the library')
         (root/'smoke-ok.txt').write_text(str(config['version']))
         return
     app = select_app(config, root/'Nightshift.update', base/'app')

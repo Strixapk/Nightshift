@@ -8,8 +8,9 @@ from quiz import ROOT, clean, load, save
 from space import TEAL, ICE, signal
 from screen import BG, PANEL, WHITE, MUTED, LILAC, MINT, PEACH, PINK, BLUE, cells, fit, width, wrap
 
-if os.name=='nt':
-    from win_grader import WindowsGrader as Grader
+WINDOWS = os.name=='nt'
+if WINDOWS:
+    from win_grader import grade as Grader
 
 PROGRESS = ROOT / '.frq-progress.json'
 
@@ -102,7 +103,7 @@ class Practice:
         self.app = app
         self.data = load(PROGRESS)
         self.mode = 'list'
-        self.job = None
+        self.job = self.account = None
         self.dirty_at = None
         self.notice = ''
         self.error = ''
@@ -171,6 +172,16 @@ class Practice:
             self.notice = 'Write an answer before submitting.'
             return
         self.flush()
+        if WINDOWS:
+            self.connect('write',submit=True)
+        else:
+            self.send()
+
+    def connect(self, origin, submit=False):
+        from win_account import Account
+        self.account = Account(self,origin,submit)
+
+    def send(self):
         try:
             self.job = Grader(self.q.prompt,self.q.rubric,self.editor.text)
             self.switch('wait')
@@ -179,6 +190,8 @@ class Practice:
 
     def failed(self, error):
         self.error = str(error) if isinstance(error,GradingError) else 'Could not run Codex. Check the installation and try again.'
+        if WINDOWS and ('login' in self.error or 'sign-in' in self.error):
+            self.error = 'Press G to check your account. Sign out with S, then reconnect and retry.'
         self.job = None
         self.switch('failed')
 
@@ -188,6 +201,8 @@ class Practice:
             return True
         if self.job is None:
             return False
+        if self.account:
+            return self.account.poll()
         try:
             report = self.job.poll()
         except (GradingError,OSError) as e:
@@ -209,7 +224,11 @@ class Practice:
         self.flush()
 
     def handle(self,k):
-        if self.mode=='list':
+        if self.account:
+            self.account.handle(k)
+        elif WINDOWS and k=='g' and self.mode in ('list','failed'):
+            self.connect('write' if self.mode=='failed' else 'list')
+        elif self.mode=='list':
             if k in ('up','down','k','j'):
                 self.index = (self.index + (-1 if k in ('up','k') else 1))%len(self.deck.questions)
             elif k=='enter':
@@ -261,6 +280,9 @@ class Practice:
     def draw(self,s,tick):
         a = self.app
         w,x = a.w,a.x
+        if self.account:
+            self.account.draw(s,tick)
+            return
         if self.mode=='list':
             top = a.header(s,self.deck.title,'FREE RESPONSE   /   Choose a question')
             end = s.hints([('↑↓','Pick'),('Enter','Open'),('Esc','Library')])
@@ -287,7 +309,7 @@ class Practice:
                 s.put(x+6,y,fit(q.text,w-9-width(label)),WHITE,bg)
                 s.put(x+w-width(label)-1,y,label,color,bg)
             s.outline(x,w,panels)
-            hint = ('Ctrl+G · Codex online · First use downloads 170 MB' if os.name=='nt'
+            hint = ('G · ChatGPT account    Ctrl+G · Grade' if WINDOWS
                     else 'Ctrl+G submits your response to Codex for grading.')
             s.center(end,fit(hint,w),MUTED)
             return
@@ -295,7 +317,7 @@ class Practice:
             center = s.h//2-3
             signal(s,center,tick)
             y = center+min(6,center-1)+2
-            s.center(y,fit(self.job.status if os.name=='nt' else 'Grading your response',w),WHITE)
+            s.center(y,'Grading your response',WHITE)
             s.center(y+2,f'Codex  ·  {int(time.monotonic()-self.job.started)}s',MUTED)
             s.hints([('Esc','Cancel & edit')])
             return
@@ -303,7 +325,7 @@ class Practice:
             y = a.header(s,'Grading unavailable','Your answer is still here.',color=PEACH)
             for i,t in enumerate(wrap(self.error,w-2)):
                 s.put(x+1,y+1+i,t,PINK)
-            s.hints([('Enter','Retry'),('Esc','Edit answer')])
+            s.hints([('Enter','Retry')] + ([('G','Account')] if WINDOWS else []) + [('Esc','Edit answer')])
             return
         n = len(self.q.rubric)
         label = f'FRQ {self.index+1}/{len(self.deck.questions)}  ·  {n} point'+('s' if n!=1 else '')

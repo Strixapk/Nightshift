@@ -12,7 +12,15 @@ Double-click **Nightshift.exe**. Python and the starter decks are included. No a
 
 The consumer app checks GitHub at launch and automatically applies newer, verified app releases. If the check fails, Nightshift opens offline. Quizzes, imported decks, drafts and feedback stay under %LOCALAPPDATA%\Nightshift. The Mac tester and static browser edition skip update checks.
 
-For FRQs, press **Ctrl+G** to submit. The first submission downloads about 170 MB of Codex from the official npm registry, verifies it and installs it for your Windows account. Allow about 700 MB of free space. Follow the browser prompt to sign in with your own ChatGPT account with Codex access. Later submissions reuse the local installation and sign-in. Grading needs internet and uses your account allowance. No shared API key is included. Use **Ctrl+V** to paste in Windows Terminal.
+### Connect your ChatGPT account on Windows
+
+1. Press **Tab** to open the FRQ library, then **G** for **Grader**. Press **Enter** to set up. The first connection downloads and verifies Codex (170 MB). Allow about 700 MB of free space.
+2. Sign in to your own ChatGPT account in the browser and approve Codex. If the browser does not open, press **D** for a device code. Use the address shown in Nightshift and keep the code private. Some accounts disable device codes. Press **B** to return to browser sign-in.
+3. When you see **ChatGPT connected**, press **Enter** to go back. Open a question, write your answer and press **Ctrl+G** to grade it. If you started setup from a draft, press **Ctrl+G** again after connecting. Setup alone never sends a draft.
+
+Grading sends the question, rubric and response to Codex and uses your own account allowance. You need internet and [ChatGPT access to Codex](https://developers.openai.com/codex/auth/). Never enter a password or API key in Nightshift. **Esc** returns to your draft if you cancel setup.
+
+To switch accounts, open **G** from the FRQ library, press **S** and confirm with **Y**. This signs Nightshift out. Drafts and grades stay on the PC. On a shared PC, sign out in your browser as well.
 
 See [release instructions](RELEASE.md) for building and publishing.
 

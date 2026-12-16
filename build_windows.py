@@ -16,7 +16,7 @@ from win_launch import unpack
 HERE = Path(__file__).resolve().parent
 RUNTIME_SHA256 = '3c01d7cfc666f746a6f064f60fb2156ab0ec464d3d738ab796371a46a9bb24a2'
 APP = ('nightshift.py', 'motion.py', 'quiz.py', 'frq.py', 'grader.py', 'fullscreen.py',
-       'win_console.py', 'win_grader.py', 'screen.py', 'space.py',
+       'win_console.py', 'win_grader.py', 'win_account.py', 'screen.py', 'space.py',
        'Prompt.txt', 'FRQ Prompt.txt', 'quizzes/01-government.txt',
        'quizzes/02-calculus.txt', 'quizzes/03-gov-unit-5-full.txt',
        'frqs/01-government.txt', 'frqs/02-calculus.txt')

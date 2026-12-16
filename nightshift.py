@@ -13,7 +13,7 @@ else:
     import tty
 
 import fullscreen
-from frq import Practice
+from frq import Practice, WINDOWS
 from motion import Pulse, Transition
 from space import ICE, TEAL, scene, stars
 from quiz import (ROOT, LIBRARY, FRQS, LETTERS, Round, clean, import_deck, load,
@@ -120,6 +120,8 @@ class App:
         actions = [('↑↓','Pick'), ('Enter','Open' if self.written else 'Study')]
         if not self.written:
             actions.append(('S','Shuffle'))
+        elif WINDOWS:
+            actions.append(('G','Grader'))
         actions.extend([('I','Import'), ('P','Prompt'), ('Q','Quit')])
         end = s.hints(actions)
         count = len(self.decks)
@@ -362,7 +364,9 @@ class App:
             self.reload()
         elif self.page == 'home':
             self.note = ''
-            if k == ' ':
+            if k=='g' and self.written and WINDOWS:
+                self.practice.connect('home')
+            elif k == ' ':
                 self.paused = not self.paused
             elif k in ('f','tab'):
                 self.picks[self.written] = self.index
@@ -485,7 +489,8 @@ def run(app):
             if app.practice.poll():
                 dirty = True
                 if grading and app.practice.job is None:
-                    pulse = last_pulse = Pulse('score' if app.practice.mode=='report' else 'miss',time.monotonic())
+                    effect = {'report':'score','failed':'miss'}.get(app.practice.mode,'open')
+                    pulse = last_pulse = Pulse(effect,time.monotonic())
                     if ready(0) or last_wait_key+QUIET_TIME>time.monotonic():
                         quiet_until = time.monotonic()+QUIET_TIME
             # Advance by elapsed time, so navigation stays responsive even on
