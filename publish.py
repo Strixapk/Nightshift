@@ -33,9 +33,9 @@ def publish(runtime, browser):
     tag = f'v{version}'
     if browser:
         run('git','push','origin',f'{revision}:refs/tags/{tag}')
-        print(f'Attach Nightshift.exe and Nightshift.update at https://github.com/{REPO}/releases/new?tag={tag}')
+        print(f'Attach Nightshift.exe, Nightshift.update and Nightshift-renderer.dll at https://github.com/{REPO}/releases/new?tag={tag}')
         return
-    run('gh','release','create',tag,'Nightshift.exe','Nightshift.update','-R',REPO,
+    run('gh','release','create',tag,'Nightshift.exe','Nightshift.update','Nightshift-renderer.dll','-R',REPO,
         '--title',f'Nightshift {version}','--notes',f'Windows x64 build {version}. Download Nightshift.exe.',
         '--target',revision)
     print(output('gh','release','view',tag,'-R',REPO,'--json','url','--jq','.url'))

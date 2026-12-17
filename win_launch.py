@@ -53,6 +53,8 @@ def fetch(url, limit):
 
 def select_app(config, cache, bundled):
     key = int(config['key'], 16)
+    if not key:
+        return bundled  # Local test builds never read or replace a release cache.
     version = config['version']
     files = None
     try:
@@ -125,6 +127,8 @@ def main():
         app.handle('esc')
         if app.page != 'home':
             raise RuntimeError('Could not return to the library')
+        import win_pixel
+        win_pixel.run(base/'nightshift.dll',smoke=True)
         (root/'smoke-ok.txt').write_text(str(config['version']))
         return
     app = select_app(config, root/'Nightshift.update', base/'app')

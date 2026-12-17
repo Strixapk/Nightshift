@@ -5,6 +5,8 @@ from functools import lru_cache
 BG, PANEL, SELECT = 233, 235, 60
 WHITE, MUTED, PURPLE, LILAC, BLUE = 231, 146, 141, 183, 117
 MINT, PEACH, PINK, DIM = 121, 216, 211, 61
+# Explicit spaces written by put() belong to the UI, even on a black background.
+EMPTY = (' ', MUTED, BG)
 
 
 @lru_cache(maxsize=2048)
@@ -51,7 +53,8 @@ def wrap(s, limit):
 class Screen:
     def __init__(self, cols, rows):
         self.w, self.h = cols, rows
-        self.lines = [[(' ', MUTED, BG)] * cols for _ in range(rows)]
+        self.wide = set()
+        self.lines = [[EMPTY] * cols for _ in range(rows)]
 
     def put(self, x, y, text, fg=WHITE, bg=BG):
         if not 0 <= y < self.h:
@@ -69,6 +72,7 @@ class Screen:
             if x >= 0:
                 row[x] = (c, fg, bg)
                 if size == 2:
+                    self.wide.add(y)
                     row[x+1] = ('', fg, bg)
             x += size
 
@@ -120,15 +124,13 @@ class Screen:
             previous = None
             out.append('\033[2J')
         last_fg = last_bg = None
-        sky_end = getattr(self,'sky',(0,0))[1]
         for i,row in enumerate(self.lines):
             old = previous.lines[i] if previous else None
             if row==old:
                 continue
-            # Animated art is single-cell. Skip unchanged runs, even when
-            # several stars on the same row twinkle independently. Repaint
-            # text rows intact to preserve combining and double-width glyphs.
-            diff = old is not None and i<sky_end
+            # Stars can change on any row. Only rewrite changed runs, except
+            # when double-width characters need their continuation cells repainted.
+            diff = old is not None and i not in self.wide and i not in previous.wide
             cursor = None
             for x,cell in enumerate(row):
                 if diff and cell==old[x]:

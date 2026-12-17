@@ -79,6 +79,26 @@ class WindowsTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
 
+    def test_local_build_skips_updates_and_cache(self):
+        with patch('win_launch.fetch') as fetch:
+            cache = Mock()
+            bundled = self.root/'app'
+            self.assertIs(win_launch.select_app(dict(key='0',repo='',version=1),cache,bundled),bundled)
+            fetch.assert_not_called()
+            cache.open.assert_not_called()
+
+    def test_console_does_not_resize_window(self):
+        kernel = Mock()
+        with patch.dict(sys.modules,msvcrt=Mock(get_osfhandle=lambda fd: 1)), \
+                patch('ctypes.WinDLL',create=True,return_value=kernel), \
+                patch('ctypes.windll',create=True) as dll, \
+                patch('win_console.sys.stdout', Mock(fileno=lambda:1)):
+            restore = win_console.start()
+            restore()
+            kernel.GetConsoleWindow.assert_not_called()
+            dll.user32.ShowWindow.assert_not_called()
+            self.assertEqual(kernel.SetConsoleMode.call_count,2)
+
     def test_input(self):
         keys = list('\xe0H\xe0M\r\x07é')
         with patch.dict(sys.modules,msvcrt=Mock(kbhit=lambda:bool(keys),getwch=lambda:keys.pop(0))):
@@ -241,3 +261,31 @@ class AccountTests(unittest.TestCase):
         self.assertIn('Finish in your browser',self.screen(self.app))
         self.app.handle('esc')
         self.assertEqual(self.app.page,'home')
+
+
+class RendererTests(unittest.TestCase):
+    def test_renderer_pin_offline_reuse_and_tampering(self):
+        import win_pixel
+        from hashlib import sha256
+        with tempfile.TemporaryDirectory() as scratch, patch('win_pixel.urlopen') as get:
+            root=Path(scratch)
+            payload=b'fixture'
+            digest=sha256(payload).hexdigest()
+            cache=root/'cache'
+            def session(i):
+                folder=root/str(i)
+                folder.mkdir()
+                (folder/'renderer.txt').write_text('3 '+digest)
+                return folder
+            response=get.return_value.__enter__.return_value
+            response.geturl.return_value='https://github.com/Strixapk/Nightshift'
+            response.read.return_value=payload
+            self.assertEqual(win_pixel.renderer_path(session(1),cache).read_bytes(),payload)
+            self.assertEqual(win_pixel.renderer_path(session(2),cache).read_bytes(),payload)
+            get.assert_called_once()
+            (cache/(digest+'.dll')).write_bytes(b'corrupt')
+            response.read.return_value=b'bad download'
+            folder=session(3)
+            with self.assertRaises(ValueError):
+                win_pixel.renderer_path(folder,cache)
+            self.assertFalse((folder/'nightshift.dll').exists())

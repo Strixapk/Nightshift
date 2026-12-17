@@ -1,5 +1,6 @@
 """Nightshift • terminal quizzes and optional online FRQ grading."""
 import codecs
+from copy import copy
 from dataclasses import asdict
 import os
 import subprocess
@@ -12,7 +13,6 @@ else:
     import termios
     import tty
 
-import fullscreen
 from frq import Practice, WINDOWS
 from motion import Pulse, Transition
 from space import ICE, TEAL, scene, stars
@@ -23,6 +23,8 @@ from screen import (FPS, BG, PANEL, SELECT, WHITE, MUTED, PURPLE, LILAC, BLUE,
 
 
 class App:
+    canvas = Screen
+
     def __init__(self):
         self.data = load()
         self.index = self.choice = self.scroll = self.limit = 0
@@ -30,6 +32,7 @@ class App:
         self.small = False
         self.paused = False
         self.frame = 0
+        self.prompt_text = None
         self.note = self.warning = self.path = ''
         self.page = 'home'
         self.written = False
@@ -91,16 +94,17 @@ class App:
             self.note = clean(str(err))
 
     def draw(self, cols, rows, tick=0):
-        s = Screen(cols, rows)
+        s = self.canvas(cols, rows)
+        if not self.paused:
+            self.frame = tick
         self.small = cols < 40 or rows < 14
         if self.small:
             s.center(rows//2, 'Resize to 40 × 14 or larger', LILAC)
             s.center(rows//2+1, 'Q  quit', MUTED)
+            stars(s,self.frame)
             return s
         self.w = min(cols-4, 88)
         self.x = (cols-self.w)//2
-        if self.x>5:
-            stars(s,margin=self.x-3)
         if self.page == 'home':
             self.home(s, tick)
         elif self.page == 'quiz':
@@ -113,6 +117,7 @@ class App:
             self.dialog(s)
         if self.warning:
             s.center(0, fit(self.warning, cols-2), PINK)
+        stars(s,self.frame)
         return s
 
     def home(self, s, tick):
@@ -133,8 +138,6 @@ class App:
         space = end-list_height
         h = min(40,space-int(space>=14)-int(space>=15))
         top = max(0,(space-h)//2)
-        if not self.paused:
-            self.frame = tick
         scene(s, top, h, self.frame, self.written)
         y = top+h+int(space>=15)
         accent, highlight = (ICE,TEAL) if self.written else (LILAC,SELECT)
@@ -188,7 +191,7 @@ class App:
         if self.note and y <= end:
             s.center(y,fit(self.note, w), MINT)
         elif y <= end:
-            s.center(end,'Space  ·  Play orbit' if self.paused else 'Space  ·  Pause orbit',MUTED)
+            s.center(end,'Space  ·  Play sky' if self.paused else 'Space  ·  Pause sky',MUTED)
 
     def header(self, s, title, subtitle, color=LILAC):
         x, w = self.x, self.w
@@ -300,7 +303,7 @@ class App:
         h = min(16,end-7)
         top = max(0,(end-h-6)//2)
         if h>=5:
-            scene(s,top,h)
+            scene(s,top,h,self.frame)
             top += h+1
         s.center(top,fit(self.deck.title,self.w),WHITE)
         s.center(top+1, f'{r.mode.upper()} COMPLETE', LILAC)
@@ -315,7 +318,9 @@ class App:
         if self.page == 'prompt':
             top = self.header(s,'FRQ prompt' if self.written else 'Quiz prompt','Paste this in chat with your notes.')
             end = s.hints([('C','Copy prompt'),('Esc','Library')])
-            text = self.prompt_file.read_text(encoding='utf-8')
+            if self.prompt_text is None:
+                self.prompt_text = self.prompt_file.read_text(encoding='utf-8')
+            text = self.prompt_text
             lines = [[(1,t,189,BG)] for paragraph in text.splitlines()
                      for t in (list(wrap(clean(paragraph),w-2)) or [''])]
             self.body(s,top+1,end-1,lines)
@@ -388,6 +393,7 @@ class App:
                     else:
                         self.begin(Round.start(self.deck, True) if k=='s' else old or Round.start(self.deck))
             elif k == 'p':
+                self.prompt_text = None
                 self.page, self.scroll = 'prompt', 0
             elif k == 'i':
                 self.page, self.path = 'import', ''
@@ -479,8 +485,6 @@ def run(app):
     pulse = last_pulse = None
     try:
         sys.stdout.write('\033[?1049h\033[0m\033[?25l\033[?2004h')
-        if os.name!='nt':
-            fullscreen.request()
         sys.stdout.flush()
         transition = Transition(time.monotonic())
         while True:
@@ -493,10 +497,8 @@ def run(app):
                     pulse = last_pulse = Pulse(effect,time.monotonic())
                     if ready(0) or last_wait_key+QUIET_TIME>time.monotonic():
                         quiet_until = time.monotonic()+QUIET_TIME
-            # Advance by elapsed time, so navigation stays responsive even on
-            # a slow terminal. Freeze the scene while studying or paused.
-            animate = not transition and ((app.page == 'home' and not app.paused)
-                                          or app.practice.job is not None)
+            # Keep one clock across pages, overlays, grading and transitions.
+            animate = not app.paused or app.practice.job is not None
             clock = time.monotonic()
             now = app.frame
             if animate:
@@ -507,7 +509,7 @@ def run(app):
                 tick_time = None
             refresh = clock>=transition.next_frame if transition else dirty or tick!=now
             if refresh or size!=dims or (pulse and clock>=pulse.next_frame):
-                frame = transition.draw(app,dims,clock) if transition else app.draw(*dims,now)
+                frame = transition.draw(app,dims,clock,now) if transition else app.draw(*dims,now)
                 if pulse:
                     if clock>=pulse.end:
                         pulse = None
@@ -574,14 +576,15 @@ def run(app):
                         continue
                 if app.page!='import' and not app.writing:
                     k = k.lower()
-                library = app.written if app.page=='home' else None
+                # Preserve the old library's selection, but keep its sky live.
+                library = copy(app) if app.page=='home' and k in ('tab','f') else None
                 waiting = app.practice.job is not None
                 action = Pulse.action(app,k)
                 if not app.handle(k):
                     return
-                if library is not None and library!=app.written:
+                if library is not None and library.written!=app.written:
                     pulse = last_pulse = None
-                    transition = Transition(time.monotonic(),previous)
+                    transition = Transition(time.monotonic(),library)
                 elif not waiting or app.practice.job is None:
                     pulse = last_pulse = Pulse.after(app,action,time.monotonic(),last_pulse,k)
                 if waiting:
@@ -597,6 +600,16 @@ def run(app):
 
 
 if __name__ == '__main__':
+    # Existing v2 installations run this same entry point after verifying
+    # the app update. Keep console mode available if the pixel view can't open.
+    if WINDOWS and os.environ.get('NIGHTSHIFT_TERMINAL')!='1':
+        try:
+            from win_pixel import launch
+            launch()
+        except (ImportError,OSError,ValueError) as exc:
+            print(f'Using terminal mode. {exc}',file=sys.stderr)
+        else:
+            sys.exit(0)
     if not (sys.stdin.isatty() and sys.stdout.isatty()):
         sys.exit('Open Nightshift.exe in Windows Terminal.' if os.name=='nt' else 'Open Nightshift.command in Terminal.')
     try:

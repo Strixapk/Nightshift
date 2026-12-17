@@ -12,6 +12,12 @@ Double-click **Nightshift.exe**. Python and the starter decks are included. No a
 
 The consumer app checks GitHub at launch and automatically applies newer, verified app releases. If the check fails, Nightshift opens offline. Quizzes, imported decks, drafts and feedback stay under %LOCALAPPDATA%\Nightshift. The Mac tester and static browser edition skip update checks.
 
+### Pixel view on Windows
+
+The v3 build opens a window with a moving ASCII sky. Use **← →** or **Tab** to switch worlds, **F** to inspect, **↑ ↓** to reveal decks, **Enter** to open and **-** to hide the library. Use **?** for help, **F1** while typing, **Ctrl+V** to paste and **F5** to replay the Big Bang. For the original console, set the environment variable `NIGHTSHIFT_TERMINAL=1` before launch.
+
+When upgrading from v2, the signed app verifies a small companion renderer from the same release and caches it for offline use. If the renderer cannot load, the console stays available. A fresh download needs only **Nightshift.exe**.
+
 ### Connect your ChatGPT account on Windows
 
 1. Press **Tab** to open the FRQ library, then **G** for **Grader**. Press **Enter** to set up. The first connection downloads and verifies Codex (170 MB). Allow about 700 MB of free space.
@@ -30,15 +36,27 @@ Copy **Nightshift.html** by itself to the device and open the downloaded file in
 
 The browser and Terminal keep separate progress. Use **••• → Save backup** to keep a copy of your browser progress and imports, especially before signing out on a shared device. Use **Load backup** in the same menu to restore it.
 
+## Mac pixel tester
+
+Double-click **Nightshift.app** inside this project folder. It shares decks and saves with Terminal. Use the pixel view controls above. Use the View menu to change text size. Press Tab to collapse one world into the next. Keep the app beside the Python files. Avoid editing the same round in both launchers simultaneously.
+
+The artwork uses a finer character grid than the questions. In either library, **⌘R** replays the Big Bang. **⌘T** toggles draw timing in the title bar. **View → Reduce Motion** skips the flight and slides, and macOS Reduce Motion takes priority. Space pauses only the sky.
+
+Click an inactive tab, deck or FRQ question to open it. Click a multiple-choice answer to focus it and press Enter to confirm. The letter and number shortcuts still answer immediately. Press **?** for shortcuts or **⌘/** when typing. **Ctrl+G** submits an answer for grading.
+
+This local build uses macOS 14+ and the Python framework in the Mac Command Line Tools. Run `sh mac/build.sh` to rebuild the native window. Restart the app to load Python edits.
+
+To compare drawing performance, run `sh mac/benchmark.sh` on the Mac. It uses a temporary copy of the five starter decks, starts with empty progress and disables grading. It reports app drawing costs for four window sizes, excluding the final display compositor.
+
 ## Mac Terminal
 
 Double-click **Nightshift.command** in Finder, or run `./Nightshift.command` from this folder. Keep the folder together. Multiple choice, writing drafts and reading saved feedback work offline. Submitting an FRQ for grading needs internet. A window of at least 80 columns and 24 rows works best.
 
-Nightshift requests full screen on launch. In Apple Terminal, it tries native full screen when Accessibility access is already available and the window title matches this session. Otherwise it asks the terminal to maximize and enter full screen. If the window stays smaller, press **Control + Command + F**. For a windowed launch, run `NIGHTSHIFT_WINDOWED=1 ./Nightshift.command`.
+Nightshift uses your current terminal size on both Mac and Windows. Resize the window whenever you like. The layout adapts as you resize.
 
 The shuttle's three-second flight leaves a trail that forms the library planet. Press **F** or **Tab** to travel between the ringed planet for multiple choice and the black hole for free response. A comet orbits the black hole while grading is in progress. Each tab remembers its selection during the session. Nightshift discards keys pressed during the flight and tab changes. Release held keys before continuing.
 
-The opening and transitions target 60 frames per second. The library and grading scenes target 30. The terminal's font size controls how many characters fit on screen. For finer detail, try a window at least 110 columns wide and 36 rows tall.
+The opening and transitions target 60 frames per second. The starfield and orbit animations target 30 throughout the app. The terminal's font size controls how many characters fit on screen. For finer detail, try a window at least 110 columns wide and 36 rows tall.
 
 Moving between multiple-choice answers is instant. The outline follows your selection. Submitting an answer, moving through the library, flagging and typing still have short animations. Repeating a key speeds up the current animation. Repeating **F** or **Tab** during a library switch finishes the transition faster without switching back. [Watch the terminal preview](docs/previews/Spaceflight.mp4).
 
@@ -70,7 +88,7 @@ Repeat the FRQ block for more questions. Keep each field on one line and put mul
 
 ## Study
 
-- Press **Space** in the library to pause or resume the orbit. The background stays still while you study.
+- Press **Space** in the library to pause or resume the sky across all screens. Stars move through open space and stay clear of study text and writing areas.
 - **↑ / ↓** selects a quiz. **Enter** opens it where you left off. **S** starts a shuffled round.
 - **A–F** or **1–6** answers immediately. You can also move with **↑ / ↓** and choose with **Enter**.
 - Read the explanation, then press **Enter** to continue. **Space** flags a question for review, even after you answer.

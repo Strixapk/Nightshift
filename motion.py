@@ -9,19 +9,20 @@ SWITCH_SECONDS = .55
 MOTION_FPS = 60
 
 
-def compose(target, source, t, written):
-    """Reveal one immutable home view. A resize never splices mismatched rows."""
+def compose(target, source, t, written, tick=0):
+    """Move the entire viewport, including headings, hints and margins."""
     if t>=1 or target.w<40 or target.h<14:
         return target
     s = Screen(target.w,target.h)
     if source is None:
-        flyby(s,target,t)
+        flyby(s,target,t,tick)
         return s
 
     # Slide both complete screens by the same distance on every row.
     sky_start = max(getattr(target,'sky',(0,0))[0],getattr(source,'sky',(0,0))[0])
     sky_end = min(getattr(target,'sky',(0,0))[1],getattr(source,'sky',(0,0))[1])
     s.sky = (0,sky_end)
+    s.wide = source.wide | target.wide
     shift = round(s.w*ease(t))
     offset = shift if written else s.w-shift
     colors = (231,159,80,37) if written else (231,219,177,99)
@@ -73,18 +74,20 @@ class Timeline:
 
 
 class Transition(Timeline):
-    """Render the destination once per size, at a fixed frame rate."""
+    """Slide two live libraries. Reuse frames only within one sky tick."""
     def __init__(self, start, source=None):
         super().__init__(start,BOOT_SECONDS if source is None else SWITCH_SECONDS)
         self.source = source
-        self.target = None
+        self.cached = None
 
-    def draw(self, app, dims, now):
-        if self.target is None or dims!=(self.target.w,self.target.h):
-            self.target = app.draw(*dims,app.frame)
+    def draw(self, app, dims, now, tick):
+        if self.cached != (dims,tick):
+            self.target = app.draw(*dims,tick)
+            self.outgoing = self.source.draw(*dims,tick) if self.source else None
+            self.cached = dims,tick
         if now>=self.end:
             return self.target
-        return compose(self.target,self.source,self.advance(now),app.written)
+        return compose(self.target,self.outgoing,self.advance(now),app.written,tick)
 
 
 class Pulse(Timeline):

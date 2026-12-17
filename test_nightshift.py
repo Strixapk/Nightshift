@@ -27,7 +27,7 @@ class QuizTests(TestCase):
             library = next(i for i,row in enumerate(start.lines)
                            if 'QUIZ LIBRARY' in ''.join(cell[0] for cell in row))
             self.assertNotEqual(start.lines[:library],later.lines[:library])
-            self.assertEqual(start.lines[library:],later.lines[library:])
+            self.assertEqual(start.lines[start.focus][1:-1],later.lines[start.focus][1:-1])
             app.handle(' ')
             frozen = app.draw(*size,12)
             self.assertEqual(app.draw(*size,45).render(frozen),'')
@@ -37,7 +37,7 @@ class QuizTests(TestCase):
         app.begin(Round.start(app.deck))
         app.handle(' ')
         self.assertEqual(app.round.flags,[0])
-        self.assertEqual(app.draw(80,24,0).lines,app.draw(80,24,50).lines)
+        self.assertNotEqual(app.draw(80,24,0).lines,app.draw(80,24,50).lines)
 
     def test_format(self):
         self.assertEqual(parse('\ufeff'+SAMPLE.replace('\n','\r\n')).questions[0].answer, 0)

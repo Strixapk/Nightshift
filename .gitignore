@@ -21,3 +21,8 @@ quizzes/*
 frqs/*
 !frqs/01-government.txt
 !frqs/02-calculus.txt
+
+# Local Mac tester bundle
+/Nightshift.app/
+
+/Nightshift-renderer.dll

@@ -15,7 +15,8 @@ from win_launch import unpack
 
 HERE = Path(__file__).resolve().parent
 RUNTIME_SHA256 = '3c01d7cfc666f746a6f064f60fb2156ab0ec464d3d738ab796371a46a9bb24a2'
-APP = ('nightshift.py', 'motion.py', 'quiz.py', 'frq.py', 'grader.py', 'fullscreen.py',
+APP = ('mac_pixel.py', 'mac_bursts.py', 'student_workspace.py', 'win_pixel.py',
+       'nightshift.py', 'motion.py', 'quiz.py', 'frq.py', 'grader.py',
        'win_console.py', 'win_grader.py', 'win_account.py', 'screen.py', 'space.py',
        'Prompt.txt', 'FRQ Prompt.txt', 'quizzes/01-government.txt',
        'quizzes/02-calculus.txt', 'quizzes/03-gov-unit-5-full.txt',
@@ -42,20 +43,30 @@ def build(runtime, version, repo, signing_key):
     if not 0 < version < 10**16:
         raise ValueError('Expected a positive release number')
     files = {name:(HERE/name).read_bytes() for name in APP}
-    if signing_key:
-        key = (HERE/'release.pub').read_text().strip()
-        update = sign(files, version, signing_key)
-        if unpack(update, int(key, 16)) != (version, files):
-            raise ValueError('Update package verification failed')
-    elif repo:
-        raise ValueError('A release requires the signing key')
-    else:
-        key = '0'
     with tempfile.TemporaryDirectory() as scratch:
         stage = Path(scratch)
         embedded = stage/'runtime'
         with ZipFile(runtime) as archive:
             archive.extractall(embedded)
+        # Keep the native backend with the interpreter. Signed app updates
+        # stay compatible with earlier Python-only terminal launchers.
+        subprocess.run(['zig','cc','-target','x86_64-windows-gnu','-std=c11',
+                        '-shared','-O2','-s',str(HERE/'win_pixel.c'),'-lgdi32','-luser32',
+                        '-o',str(embedded/'nightshift.dll')],cwd=stage,check=True)
+        renderer = embedded/'nightshift.dll'
+        digest = sha256(renderer.read_bytes()).hexdigest()
+        # The v2 updater accepts signed text manifests. Pin the companion
+        # asset to this exact build without changing older launchers.
+        files['renderer.txt'] = f'{version} {digest}\n'.encode('ascii')
+        if signing_key:
+            key = (HERE/'release.pub').read_text().strip()
+            update = sign(files, version, signing_key)
+            if unpack(update, int(key, 16)) != (version, files):
+                raise ValueError('Update package verification failed')
+        elif repo:
+            raise ValueError('A release requires the signing key')
+        else:
+            key = '0'
         for name, data in files.items():
             path = embedded/'app'/name
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -71,9 +82,11 @@ def build(runtime, version, repo, signing_key):
         exe = stage/'Nightshift.exe'
         if exe.read_bytes()[:2] != b'MZ':
             raise ValueError('Invalid executable')
-        shutil.copyfile(exe, HERE/'Nightshift.exe')
+        output = HERE/('Nightshift.exe' if signing_key else 'Nightshift-Test.exe')
+        shutil.copyfile(exe, output)
         if signing_key:
             (HERE/'Nightshift.update').write_bytes(update)
+            shutil.copyfile(renderer,HERE/'Nightshift-renderer.dll')
         print('Windows x64', version, repo or 'offline build', sha256(exe.read_bytes()).hexdigest())
 
 

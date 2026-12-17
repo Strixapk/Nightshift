@@ -1,0 +1,63 @@
+name: Verify and publish Windows
+on:
+  push:
+    branches: ['publish/windows-v*']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'Strixapk/Nightshift' && !github.event.deleted
+    runs-on: windows-latest
+    timeout-minutes: 5
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      revision: ${{ steps.version.outputs.revision }}
+    steps:
+      - name: Keep the signed source files byte-identical
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: version
+        shell: pwsh
+        run: |
+          $revision = git rev-parse HEAD^
+          if ($revision -ne (git rev-parse origin/main)) { throw 'Release must be based on main' }
+          $tag = 'v' + (git rev-list --count $revision)
+          if ("publish/windows-$tag" -ne $env:GITHUB_REF_NAME) { throw 'Incorrect version' }
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+          "revision=$revision" >> $env:GITHUB_OUTPUT
+      - name: Check the signed upgrade from v2 in a disposable profile
+        run: python -B check_windows_upgrade.py
+      - name: Open the packaged app and render both libraries and grader setup
+        env:
+          NIGHTSHIFT_SMOKE_TEST: '1'
+          TAG: ${{ steps.version.outputs.tag }}
+        shell: pwsh
+        run: |
+          $process = Start-Process -FilePath .\Nightshift.exe -PassThru
+          if (-not $process.WaitForExit(60000)) { throw 'Packaged launch timed out' }
+          $result = Get-Content "$env:LOCALAPPDATA\Nightshift\smoke-ok.txt" -Raw -ErrorAction Stop
+          if ($process.ExitCode -ne 0 -or "v$result" -ne $env:TAG) { throw 'Launch failed or incorrect build' }
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish the exact artifacts tested on Windows
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVISION: ${{ needs.verify.outputs.revision }}
+          TAG: ${{ needs.verify.outputs.tag }}
+        run: |
+          test "$(gh api repos/$GITHUB_REPOSITORY/commits/main --jq .sha)" = "$REVISION"
+          gh release create "$TAG" Nightshift.exe Nightshift.update Nightshift-renderer.dll \
+            --repo "$GITHUB_REPOSITORY" --target "$REVISION" --latest \
+            --title "Nightshift ${TAG#v} · Living sky" \
+            --notes 'Download only Nightshift.exe for Windows x64. Existing consumer copies check for the signed update at launch. Use the left and right arrows to switch worlds, F to inspect, up or down to show decks and ? for help. Your decks, drafts and progress stay on your PC.'

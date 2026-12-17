@@ -42,12 +42,18 @@ class Editor:
         self.cursor = len(text)
         self.offset = 0
         self.columns = 72
+        self._layout_key = None
         self.preferred = None
 
     def layout(self):
-        rows = list(visual_rows(self.text, self.columns))
-        line = bisect_right([p for p,_ in rows],self.cursor)-1
-        return rows,line,width(self.text[rows[line][0]:self.cursor])
+        # Sky-only frames can reuse the wrapped draft, including long essays.
+        key = self.text,self.columns
+        if self._layout_key != key:
+            self._rows = list(visual_rows(*key))
+            self._starts = [p for p,_ in self._rows]
+            self._layout_key = key
+        line = bisect_right(self._starts,self.cursor)-1
+        return self._rows,line,width(self.text[self._starts[line]:self.cursor])
 
     def replace(self, start, end, value):
         self.text = self.text[:start]+value+self.text[end:]

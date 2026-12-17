@@ -1,6 +1,6 @@
 """Check the artwork and drive the actual input loop through a disposable PTY."""
 import fcntl
-from io import StringIO
+from copy import copy
 import os
 import pty
 import select
@@ -15,7 +15,6 @@ from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
 
-import fullscreen
 from motion import BOOT_SECONDS, SWITCH_SECONDS, Pulse, Transition, compose
 from nightshift import App
 from quiz import ROOT
@@ -84,11 +83,11 @@ class MotionTests(TestCase):
         self.assertIsNot(held,pulse)
         self.assertEqual(held.speed,2.5)
         self.assertEqual(Pulse.after(app,'select',.65,held,'down').speed,1)
-        switch = Transition(0,app.draw(88,30))
+        switch = Transition(0,copy(app))
         app.handle('f')
-        before = switch.draw(app,(88,30),.18)
+        before = switch.draw(app,(88,30),.18,5)
         switch.accelerate(.18)
-        self.assertEqual(before.lines,switch.draw(app,(88,30),.18).lines)
+        self.assertEqual(before.lines,switch.draw(app,(88,30),.18,5).lines)
         self.assertLess(switch.end,SWITCH_SECONDS)
 
     @patch('nightshift.save')
@@ -116,10 +115,10 @@ class MotionTests(TestCase):
         app = App()
         flight = Transition(10)
         self.assertEqual(flight.end,13)
-        frames = [flight.draw(app,(80,24),t) for t in (10,11,12,13)]
+        frames = [flight.draw(app,(80,24),t,(t-10)*30) for t in (10,11,12,13)]
         self.assertIn('▶',frames[1].render())
         self.assertEqual(len(set(s.render() for s in frames)),4)
-        self.assertEqual(frames[-1].lines,app.draw(80,24).lines)
+        self.assertEqual(frames[-1].lines,app.draw(80,24,90).lines)
 
     def test_sky_updates(self):
         app = App()
@@ -129,7 +128,7 @@ class MotionTests(TestCase):
             first = app.draw(148,48,0)
             later = app.draw(148,48,8)
             _,end = first.sky
-            self.assertEqual(first.lines[end:],later.lines[end:])
+            self.assertNotEqual(first.lines[end:],later.lines[end:])
             delta = later.render(first)
             self.assertTrue(delta)
             self.assertLess(len(delta),len(later.render()))
@@ -170,13 +169,13 @@ class MotionTests(TestCase):
         app = App()
         for size in [(40,14),(80,24),(200,60)]:
             home = app.draw(*size)
-            for source in (None,home):
+            for source in (None,copy(app)):
                 transition = Transition(0,source)
                 for dims in (size,(30,9),(91,26),size):
-                    view = transition.draw(app,dims,.22)
+                    view = transition.draw(app,dims,.22,6)
                     self.assertEqual(len(view.lines),dims[1])
                     self.assertTrue(all(len(row)==dims[0] for row in view.lines))
-                self.assertEqual(transition.draw(app,size,transition.end).lines,home.lines)
+                self.assertEqual(transition.draw(app,size,transition.end,0).lines,home.lines)
         old,new = Screen(60,14),Screen(60,14)
         old.put(0,5,'星'*30)
         new.put(1,5,'月'*29)
@@ -185,24 +184,49 @@ class MotionTests(TestCase):
                 frame = compose(new,old,i/100,forward)
                 self.assertEqual(width(''.join(c[0] for c in frame.lines[5])),60)
 
-    @patch('fullscreen.sys.platform','darwin')
-    @patch('fullscreen.subprocess.run')
-    @patch('fullscreen.sys.stdout',new_callable=StringIO)
-    def test_window_requests(self,output,run):
-        with patch.dict(os.environ,{'TERM_PROGRAM':'Apple_Terminal'},clear=True):
-            os.environ['NIGHTSHIFT_WINDOWED']='1'
-            fullscreen.request()
-            run.assert_not_called()
-            self.assertFalse(output.getvalue())
-            del os.environ['NIGHTSHIFT_WINDOWED']
-            run.return_value.stdout = b'full\n'
-            fullscreen.request()
-            self.assertIn('Nightshift-',output.getvalue())
-            self.assertNotIn('[9;1t',output.getvalue())
-            run.side_effect = OSError
-            fullscreen.request()
-            self.assertIn('[9;1t',output.getvalue())
-            self.assertIn('[10;1t',output.getvalue())
+    def test_both_scenes_remain_live_during_slide(self):
+        app = App()
+        for dims in ((80,24),(133,41)):
+            source = copy(app)
+            slide = Transition(0,source)
+            app.handle('tab')
+            for tick in (0,8,13):
+                result = slide.draw(app,dims,slide.duration*.5,tick)
+                expected = compose(app.draw(*dims,tick),source.draw(*dims,tick),.5,app.written)
+                self.assertEqual(result.lines,expected.lines)
+                if tick:
+                    for start,end in ((0,dims[0]//2),(dims[0]//2,dims[0])):
+                        self.assertTrue(any(a[start:end]!=b[start:end]
+                                            for a,b in zip(result.lines,previous.lines)))
+                previous = result
+
+    @patch('nightshift.save')
+    @patch('nightshift.load',return_value={})
+    @patch('frq.load',return_value={})
+    @patch('frq.save')
+    def test_sky_on_study_pages(self,*mocks):
+        app = App()
+        def check():
+            for dims in ((40,14),(80,24),(137,43)):
+                with patch('nightshift.stars') as sky:
+                    base = app.draw(*dims,0)
+                    sky.assert_called_once()
+                first = app.draw(*dims,0)
+                later = app.draw(*dims,60)
+                self.assertNotEqual(first.lines,later.lines,(app.page, app.practice.mode,dims))
+                self.assertNotEqual(first.lines,base.lines,(app.page, app.practice.mode,dims))
+                for y,row in enumerate(base.lines):
+                    for x,cell in enumerate(row):
+                        if cell[0]!=' ' or cell[2]!=233:
+                            self.assertEqual(cell,first.lines[y][x])
+        for key in ('i','esc','p','esc','enter','a','esc','f','enter','enter','tab'):
+            app.handle(key)
+            check()
+        for key in ('esc','esc','esc','f','enter'):
+            app.handle(key)
+        for page in ('confirm','done'):
+            app.page=page
+            check()
 
     def test_keys_during_animation(self):
         folder = tempfile.TemporaryDirectory()
@@ -236,11 +260,12 @@ class MotionTests(TestCase):
         resize(80,24)
         command = 'import nightshift, frq; frq.Grader = None; nightshift.run(nightshift.App())'
         proc = subprocess.Popen([sys.executable,'-B','-c',command],cwd=root,
-                                env=dict(os.environ,NIGHTSHIFT_WINDOWED='1'),
                                 stdin=slave,stdout=slave,stderr=slave)
         self.addCleanup(proc.wait,2)
         self.addCleanup(proc.kill)
-        read(3,b'[?2004h')
+        opening = read(3,b'[?2004h')
+        self.assertNotIn(b'[9;1t',opening)
+        self.assertNotIn(b'[10;1t',opening)
         burst = b'f\r\t\x07\x1b[Aqis'
         os.write(master,burst)
         resize(100,34)

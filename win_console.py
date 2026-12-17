@@ -17,11 +17,6 @@ def start():
     if not kernel.GetConsoleMode(out,ctypes.byref(old)) or not kernel.SetConsoleMode(out,old.value|5):
         raise OSError('Run Nightshift in Windows Terminal on Windows 10 or 11.')
     kernel.SetConsoleTitleW('Nightshift')
-    if not os.environ.get('WT_SESSION') and os.environ.get('NIGHTSHIFT_WINDOWED')!='1':
-        kernel.GetConsoleWindow.restype = ctypes.c_void_p
-        window = kernel.GetConsoleWindow()
-        if window:
-            ctypes.windll.user32.ShowWindow(ctypes.c_void_p(window),3)
     return lambda: kernel.SetConsoleMode(out,old.value)
 
 

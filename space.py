@@ -3,7 +3,7 @@ from functools import lru_cache
 import math
 import random
 
-from screen import BG, FPS, WHITE, LOGO, SMALL
+from screen import BG, EMPTY, FPS, WHITE, LOGO, SMALL
 
 TEAL, ICE = 23, 123
 VIOLET = (17,54,61,63,99,141,177,183,219,225,231)
@@ -35,15 +35,48 @@ def _field(cols,rows):
             for y in range(rows) for x in range(cols) if rng.random()<.058]
 
 
-def _star(phase,glyph,seconds):
-    shine = max(0,math.cos(phase+seconds*1.42))**14
-    return ('+' if shine>.95 else glyph,(239,60,61,105,147,189)[round(5*shine)],BG)
-
-
-def stars(s,tick=0,margin=None):
-    for x,y,phase,glyph in _field(s.w,s.h):
-        if margin is None or x<margin or x>=s.w-margin:
-            s.lines[y][x] = _star(phase,glyph,tick/FPS)
+def stars(s,tick,flight=None):
+    """One three-depth sky for the entire viewport, including the flight."""
+    if hasattr(s, 'starfield'):
+        return s.starfield(tick, flight)
+    if not s.w or not s.h:
+        return
+    seconds = tick/FPS
+    travel = streak = 0
+    if flight is not None:
+        # Approach the normal positions and speeds smoothly at the handoff.
+        travel = .80*(1-ease(flight/.78))*s.w
+        streak = 2*math.sin(math.pi*min(1,flight/.78))**2
+    # A soft point of light moves along either edge. Blend between rows
+    # so even a one-column gutter still shows motion beside a tall panel.
+    if s.w>=40 and s.h>=14:
+        for x,rate,phase in ((0,2.85,.21),(s.w-1,-2.25,.73)):
+            head = (s.h*phase + rate*seconds) % s.h
+            for j in (0,1):
+                y = (int(head)+j)%s.h
+                if s.lines[y][x] is EMPTY:
+                    glow = 1-abs(head-int(head)-j)
+                    ink = (237,239,60,61,63,105,147,183)[round(7*glow)]
+                    s.lines[y][x] = ('+' if glow>.90 else '·',ink,BG)
+    for i,(x,y,phase,glyph) in enumerate(_field(s.w,s.h)):
+        layer = i%3
+        drift = (.42,1.06,2.15)[layer]
+        x = round(x + phase/math.tau - seconds*drift + travel*(.27,.81,1.7)[layer]) % s.w
+        row = s.lines[y]
+        if row[x] is not EMPTY:
+            continue
+        # Leave breathing space beside text. The edges stay open for stars
+        # even when a narrow window puts borders one column from either side.
+        if 0<x<s.w-1 and (row[x-1] is not EMPTY or row[x+1] is not EMPTY):
+            continue
+        shine = (.5+.5*math.cos(phase+seconds*(1.25+.19*layer)))**4
+        color = (239,60,61,105,147,189)[round((3+layer)*shine)]
+        row[x] = ('+' if shine>.95 else glyph,color,BG)
+        if streak:
+            for j in range(1,round(layer**2*streak)+1):
+                if x+j>=s.w or row[x+j] is not EMPTY:
+                    break
+                row[x+j] = ('-',(147,105,61,60,239)[min(4,j-1)],BG)
 
 
 @lru_cache(maxsize=32)
@@ -87,6 +120,8 @@ def _surface(radius,written):
 
 
 def _draw_orbit(s,cx,cy,r,written,seconds):
+    if hasattr(s,'orbit_surface'):
+        return s.orbit_surface(cx,cy,r,written,seconds)
     for i,j,palette,value,phase,rate in _surface(r,written):
         x,y = cx+i,cy+j
         if not (0<=x<s.w and 0<=y<s.h):
@@ -120,13 +155,14 @@ def scene(s,top,height,tick=0,written=False):
         for j,ch in enumerate(row):
             color = palette[y] if ch=='█' or title!=LOGO else 30 if written else 62
             s.put(mid-len(row)//2+j,top+y,ch,color)
-    for x,y,phase,glyph in _field(s.w,height):
-        if y>=len(title) or abs(x-mid)>len(title[0])//2+2:
-            s.lines[top+y][x] = _star(phase,glyph,seconds)
     # A tiny ice moon travels behind the globe and then across its face.
     phase = seconds*.57+.6
     dx = min(mid-2,r*2.55)*math.cos(phase)
     dy = (sky-2)*.41*math.sin(phase)
+    if not written and hasattr(s, 'moon'):
+        s.moon(mid+dx,cy+dy,math.sin(phase)>=0)
+        _draw_orbit(s,mid,cy,r,written,seconds)
+        return
     if not written and math.sin(phase)<0:
         s.put(mid+round(dx),cy+round(dy),'o',105)
     _draw_orbit(s,mid,cy,r,written,seconds)
@@ -182,29 +218,12 @@ def _shuttle(s,x,y,t):
               '+' if age<.25 else '.',(159,81,69,61)[int(age*4)])
 
 
-def _flight_stars(s,t):
-    # Three layers accelerate past the ship. Stable coordinates prevent
-    # sparkling noise when a star moves less than one character per frame.
-    travel = .32*t + .48*ease((t-.17)/.56)
-    for i,(x,y,phase,glyph) in enumerate(_field(s.w,s.h)):
-        layer = i%3
-        head = round((x-travel*(.27,.81,1.7)[layer]*s.w)%(s.w+18))-9
-        streak = round(layer**2*2*math.sin(math.pi*min(1,t/.76))**2)
-        for j in range(streak,-1,-1):
-            if 0<=head+j<s.w:
-                color = (231,189,147,105,61,60,239)[min(6,j+4-layer*2)]
-                s.lines[y][head+j] = ('-' if j else glyph,color,BG)
-
-
-def flyby(s,target,t):
+def flyby(s,target,t,tick):
     """A shuttle overtakes the starfield and its wake settles into orbit."""
     cx,cy,r,written = getattr(target,'orbit',(s.w//2,s.h//2,5,False))
     start,end = getattr(target,'sky',(0,s.h))
     s.sky = (0,end if t>.77 else s.h)
-    if t<.78:
-        _flight_stars(s,t)
-    else:
-        stars(s,int(t*3*FPS))
+    stars(s,tick,t)
     if t>.39:
         # The sphere condenses first, followed by the foreground ring.
         for i,j,palette,_,phase,_ in _surface(r,written):
@@ -237,6 +256,7 @@ def flyby(s,target,t):
                 s.lines[y][cx-half:cx+half+1] = row[cx-half:cx+half+1]
             elif y-end < (s.h-end)*ease((t-.82)/.18):
                 s.lines[y][:] = row
+        s.wide.update(target.wide)
 
 
 def signal(s,cy,tick):
@@ -246,6 +266,8 @@ def signal(s,cy,tick):
     s.sky = (0,cy+radius//2+1)
     seconds = tick/FPS
     _draw_orbit(s,cx,cy,radius,True,seconds)
+    if hasattr(s, 'comet'):
+        return s.comet(cx,cy,radius,seconds)
     for i in range(48,-1,-1):
         theta = 2.4*seconds-i*.028
         x = cx+round(2.24*radius*math.cos(theta))
